@@ -13,7 +13,8 @@
     "e2e": "node tests/e2e/module-flow.mjs",
     "validate": ".venv\\Scripts\\python.exe tools/validate_content.py",
     "apk": "vite build && npx cap sync android && node scripts/stage-android-assets.mjs && cd android && .\\gradlew.bat assembleDebug --no-daemon",
-    "apk:release": "vite build && npx cap sync android && node scripts/stage-android-assets.mjs && cd android && .\\gradlew.bat assembleRelease --no-daemon"
+    "apk:release": "vite build && npx cap sync android && node scripts/stage-android-assets.mjs && cd android && .\\gradlew.bat assembleRelease --no-daemon",
+    "web:deploy": "vite build && node scripts/deploy-web.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.2",

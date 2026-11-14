@@ -3,6 +3,22 @@ import { modulesList, moduleContent } from '../content/index.js';
 import { useSettings } from '../store/settings.js';
 import { getAllProgress } from '../telemetry/index.js';
 import { needsWarmup, needsNotationSupport } from '../core/adaptive/index.js';
+import { Capacitor } from '@capacitor/core';
+
+const APK_URL = 'https://github.com/alyaamarine/aplikasi-jembatan-fungsi-2225250224/releases/latest/download/JembatanFungsi-v0.3.3-rilis.apk';
+
+/** Hanya tampil di versi web (browser): tautan unduh APK Android. */
+function DownloadApkCard() {
+  if (Capacitor.isNativePlatform()) return null;
+  return (
+    <div className="card" style={{ background: 'var(--chrome)' }}>
+      <div className="row">
+        <span className="grow"><b>📲 Pakai di HP Android?</b><br /><span className="small muted">Unduh aplikasinya agar bisa dipakai tanpa internet.</span></span>
+        <a className="btn primary" href={APK_URL} style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>Unduh APK</a>
+      </div>
+    </div>
+  );
+}
 
 function ModuleCard({ mod, open, progress, onStart, goLab, badge }) {
   const hasContent = Boolean(moduleContent[mod.id]);
@@ -43,6 +59,7 @@ export default function BelajarScreen({ goLab, startModule }) {
 
   return (
     <div>
+      <DownloadApkCard />
       {!studentCode && (
         <div className="card" style={{ borderColor: 'var(--accent)' }}>
           <b>Halo! 👋</b> Isi <b>kode siswa</b> dari gurumu dulu di tab <b>Saya</b>.
