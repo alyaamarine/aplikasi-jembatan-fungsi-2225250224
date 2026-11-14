@@ -28,3 +28,6 @@ tests/e2e/shots/
 *.log
 .DS_Store
 Thumbs.db
+
+# Versi cetak berisi nomor WhatsApp peneliti: hanya di laptop, tidak dipublikasikan
+dokumen/cetak/
