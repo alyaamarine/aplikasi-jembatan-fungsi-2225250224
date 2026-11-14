@@ -2,7 +2,19 @@
 
 Aplikasi Android untuk membantu siswa SMP kelas VIII memahami **domain, kodomain, dan range** pada Bab Relasi dan Fungsi. Aplikasi dirancang dengan prinsip **Cognitive Load Theory** dan bertujuan meningkatkan **Literasi Matematika**.
 
-> Status: **tahap Develop (ADDIE), versi 0.3.0 — konten lengkap**. Keenam modul M1–M6 (48 butir), Cek Kesiapan + Pemanasan Bilangan Negatif, Lab dengan 4 scene 3D, Kamus Notasi, Mode Guru, dan ekspor CSV sudah berjalan. Konten **belum divalidasi ahli** dan **belum diuji di HP siswa**.
+## ⬇️ Unduh Aplikasi
+
+**[Unduh APK Jembatan Fungsi (versi terbaru)](https://github.com/alyaamarine/aplikasi-jembatan-fungsi-2225250224/releases/latest/download/JembatanFungsi-v0.3.3-rilis.apk)** · ±3,5 MB · Android 7 ke atas
+
+Cara memasang: buka berkas APK di HP → izinkan *"Instal dari sumber ini"* bila diminta → **Instal**. Panduan bergambar: [Panduan Instalasi (PDF)](https://github.com/alyaamarine/aplikasi-jembatan-fungsi-2225250224/releases/latest/download/Panduan.Instalasi.pdf). Semua versi ada di halaman [Releases](https://github.com/alyaamarine/aplikasi-jembatan-fungsi-2225250224/releases).
+
+| Identitas | |
+|---|---|
+| Penyusun | Alya Mutiara Marine (NIM 2225250224) |
+| Mata kuliah | Algoritma dan Pemrograman |
+| Bahasa | JavaScript (aplikasi) & Python (alat peneliti) |
+
+> Status: **tahap Develop (ADDIE), versi 0.3.3 — konten lengkap**. Keenam modul M1–M6 (48 butir), Cek Kesiapan + Pemanasan Bilangan Negatif, Lab dengan 4 scene 3D, Kamus Notasi, Mode Guru, dan ekspor CSV sudah berjalan. Konten **belum divalidasi ahli** dan **belum diuji di HP siswa**.
 
 ## Kenapa aplikasi ini?
 
