@@ -14,7 +14,7 @@ function TeacherMode() {
 
   const unlock = (e) => {
     e.preventDefault();
-    if (!/^\d{4,6}$/.test(pin)) { setMsg('PIN harus 4â€“6 angka.'); return; }
+    if (!/^\d{4,6}$/.test(pin)) { setMsg('PIN harus 4–6 angka.'); return; }
     if (!hasPin) { s.set({ teacherPinHash: hashPin(pin) }); setOk(true); setMsg('PIN guru dibuat. Mode Kelas aktif.'); }
     else if (hashPin(pin) === s.teacherPinHash) { setOk(true); setMsg(''); }
     else setMsg('PIN salah.');
@@ -24,7 +24,7 @@ function TeacherMode() {
   if (!ok) {
     return (
       <form onSubmit={unlock}>
-        <label className="field">{hasPin ? 'Masukkan PIN guru' : 'Buat PIN guru (4â€“6 angka)'}
+        <label className="field">{hasPin ? 'Masukkan PIN guru' : 'Buat PIN guru (4–6 angka)'}
           <input type="password" inputMode="numeric" value={pin} onChange={(e) => setPin(e.target.value)} />
         </label>
         <button className="btn primary">{hasPin ? 'Masuk' : 'Buat PIN'}</button>
@@ -43,7 +43,7 @@ function TeacherMode() {
       {modules.map((m) => (
         <label key={m.id} className="row" style={{ minHeight: 44 }}>
           <input type="checkbox" checked={s.unlockedModules.includes(m.id)} onChange={() => toggle(m.id)} />
-          <span>P{m.meeting} Â· {m.id} {m.title}</span>
+          <span>P{m.meeting} · {m.id} {m.title}</span>
         </label>
       ))}
       <label className="row" style={{ minHeight: 44, marginTop: 8 }}>
@@ -102,7 +102,7 @@ export default function SayaScreen() {
         <h2>Mode Guru</h2>
         <TeacherMode />
       </div>
-      <p className="small muted" style={{ textAlign: 'center' }}>Jembatan Fungsi v{VERSION} Â· data tersimpan di HP ini saja</p>
+      <p className="small muted" style={{ textAlign: 'center' }}>Jembatan Fungsi v{VERSION} · data tersimpan di HP ini saja</p>
     </div>
   );
 }
