@@ -1,0 +1,12 @@
+{
+  "id": "D0",
+  "title": "Cek Kesiapan",
+  "intro": [
+    { "text": "Sebelum mulai, coba **6 soal singkat** ini. **Tidak dinilai.** Hasilnya hanya dipakai untuk menyiapkan latihan yang pas untukmu." }
+  ],
+  "practice": ["D0-VALUE-001", "D0-VALUE-002", "D0-VALUE-003", "D0-VALUE-004", "D0-VALUE-005", "D0-SET-006"],
+  "practiceLabel": "Cek kesiapan",
+  "loadRating": false,
+  "doneTitle": "Cek kesiapan selesai 🎉",
+  "doneText": "Terima kasih! Daftar modul sudah disesuaikan untukmu."
+}

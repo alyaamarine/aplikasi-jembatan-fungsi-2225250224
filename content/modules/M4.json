@@ -1,0 +1,50 @@
+{
+  "id": "M4",
+  "title": "Dari Rumus ke Diagram",
+  "intro": [
+    {
+      "text": "Rumus f(x) itu seperti **mesin**: masukkan angka domain, keluarlah pasangannya. Mesin f(x) = 2x + 1 mengubah 1 menjadi 3, dan 2 menjadi 5.",
+      "visual": { "type": "arrow", "domain": [1, 2], "codomain": [3, 5], "pairs": [[1, 3], [2, 5]], "showRange": true }
+    },
+    {
+      "text": "Caranya: ganti x dengan angka domain. **Kalikan dulu**, baru **tambah atau kurang**. Kerjakan **satu angka domain** dulu, baru pindah ke angka berikutnya."
+    },
+    {
+      "text": "Hati-hati dengan tanda! **Negatif × negatif = positif**. **Negatif × positif = negatif**. Kalau bingung, tekan 💡 untuk bantuan."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Contoh 1: f(x) = 2x + 1, domain {1, 2, 3}",
+      "steps": [
+        { "text": "x = 1 → 2 × 1 + 1 = 2 + 1 = **3**. Pasangannya (1, 3).", "visual": { "type": "arrow", "domain": [1, 2, 3], "codomain": [3, 5, 7], "pairs": [[1, 3]], "showRange": true } },
+        { "text": "x = 2 → 2 × 2 + 1 = 4 + 1 = **5**. Pasangannya (2, 5).", "visual": { "type": "arrow", "domain": [1, 2, 3], "codomain": [3, 5, 7], "pairs": [[1, 3], [2, 5]], "showRange": true } },
+        { "text": "x = 3 → 2 × 3 + 1 = 6 + 1 = **7**. Pasangannya (3, 7). Jadi range = {3, 5, 7}.", "visual": { "type": "arrow", "domain": [1, 2, 3], "codomain": [3, 5, 7], "pairs": [[1, 3], [2, 5], [3, 7]], "showRange": true } }
+      ]
+    },
+    {
+      "title": "Contoh 2: f(x) = −3x + 2, domain {−2, 0, 2}",
+      "steps": [
+        { "text": "x = −2 → −3 × (−2) = **6** (negatif × negatif = positif), lalu 6 + 2 = **8**. Pasangannya (−2, 8).", "visual": { "type": "arrow", "domain": [-2, 0, 2], "codomain": [-4, -2, 2, 4, 8], "pairs": [[-2, 8]], "showRange": true } },
+        { "text": "x = 0 → −3 × 0 = 0, lalu 0 + 2 = **2**. Pasangannya (0, 2).", "visual": { "type": "arrow", "domain": [-2, 0, 2], "codomain": [-4, -2, 2, 4, 8], "pairs": [[-2, 8], [0, 2]], "showRange": true } },
+        { "text": "x = 2 → −3 × 2 = **−6** (negatif × positif = negatif), lalu −6 + 2 = **−4**. Range = {−4, 2, 8}. Angka −2 dan 4 tetap kuning.", "visual": { "type": "arrow", "domain": [-2, 0, 2], "codomain": [-4, -2, 2, 4, 8], "pairs": [[-2, 8], [0, 2], [2, -4]], "showRange": true } }
+      ]
+    }
+  ],
+  "practice": ["M4-SUBST-001", "M4-SUBST-002", "M4-SUBST-003", "M4-SUBST-004", "M4-SUBST-005", "M4-SUBST-006"],
+  "reflect": {
+    "check": "Setelah menghitung, cek: apakah semua hasilmu ada di kodomain? Kalau tidak, mungkin ada salah hitung.",
+    "explain": {
+      "prompt": "Temanmu menulis: −3 × (−2) + 2 = −6 + 2 = −4. Di mana salahnya?",
+      "options": ["Seharusnya ditambah dulu, baru dikali.", "−3 × (−2) seharusnya 6, bukan −6.", "Tidak ada yang salah."],
+      "correct": 1,
+      "feedback": "Betul! Negatif × negatif = positif, jadi −3 × (−2) = 6, lalu 6 + 2 = 8."
+    }
+  },
+  "variation": ["M4-STORY-007", "M4-STORY-008"],
+  "summary": [
+    "Ganti x dengan **satu** angka domain, kalikan dulu, baru tambah/kurang.",
+    "**Negatif × negatif = positif**; **negatif × positif = negatif**.",
+    "Range = semua hasil hitungan. Cek: semua harus ada di kodomain."
+  ]
+}

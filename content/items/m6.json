@@ -1,0 +1,119 @@
+[
+  {
+    "id": "M6-STORY-001", "module": "M6", "representation": "story",
+    "literacy": { "process": "formulate", "context": "personal" }, "difficulty": 1,
+    "prompt": "Paket kuota internet: Rp10.000 untuk 2 GB, lalu Rp4.000 untuk setiap 1 GB tambahan. Jika x = banyak GB tambahan, rumus harga f(x) yang tepat adalah …",
+    "promptShort": "Harga awal Rp10.000, tambah Rp4.000 per GB tambahan (x). f(x)?",
+    "given": { "options": ["f(x) = 4.000x + 10.000", "f(x) = 10.000x + 4.000", "f(x) = 14.000x"] },
+    "ask": "choice", "answer": 0,
+    "hints": [
+      "Mana yang tetap (dibayar sekali) dan mana yang dikali x?",
+      "Contoh: biaya daftar Rp5.000 + Rp2.000 per jam → f(x) = 2.000x + 5.000.",
+      "Rp10.000 dibayar sekali, Rp4.000 dikali banyak GB tambahan."
+    ]
+  },
+  {
+    "id": "M6-STORY-002", "module": "M6", "representation": "story",
+    "literacy": { "process": "employ", "context": "occupational" }, "difficulty": 2,
+    "prompt": "Ojek daring: tarif Rp6.000 untuk 1 km pertama dan Rp2.500 untuk setiap km berikutnya. Jarak perjalanan 1, 2, 3, atau 4 km. Kodomain: {6.000, 7.500, 8.500, 11.000, 13.500, 15.000}. Tentukan range tarif.",
+    "promptShort": "f(x) = 2.500x + 3.500, x ∈ {1, 2, 3, 4} km. Kodomain {6.000, 7.500, 8.500, 11.000, 13.500, 15.000}. Range?",
+    "given": { "domain": [1, 2, 3, 4], "codomain": [6000, 7500, 8500, 11000, 13500, 15000], "formula": "2500x + 3500" },
+    "ask": "range", "answer": [6000, 8500, 11000, 13500],
+    "hints": [
+      "Hitung tarif untuk 1 km, 2 km, 3 km, dan 4 km.",
+      "1 km = Rp6.000. 2 km = Rp6.000 + Rp2.500 = …",
+      "Tarifnya 6.000, 8.500, 11.000, dan 13.500."
+    ],
+    "misconceptionTargets": ["codomain_as_range"]
+  },
+  {
+    "id": "M6-STORY-003", "module": "M6", "representation": "story",
+    "literacy": { "process": "interpret", "context": "societal" }, "difficulty": 2,
+    "prompt": "Bank sampah RW membeli sampah plastik Rp2.000 per kg. Warga menyetor 1 sampai 5 kg (bilangan bulat). Kata Pak RW: \"Pasti ada warga yang menerima Rp7.000.\" Benarkah?",
+    "promptShort": "f(x) = 2.000x, x ∈ {1, 2, 3, 4, 5}. Mungkinkah Rp7.000?",
+    "given": {
+      "domain": [1, 2, 3, 4, 5], "formula": "2000x",
+      "options": ["Benar, Rp7.000 ada di antara Rp2.000 dan Rp10.000.", "Keliru: range = {2.000, 4.000, 6.000, 8.000, 10.000}, jadi Rp7.000 tidak mungkin.", "Benar, karena 7 kg × Rp1.000 = Rp7.000."]
+    },
+    "ask": "choice", "answer": 1,
+    "hints": [
+      "Hitung uang yang diterima untuk 1, 2, 3, 4, dan 5 kg.",
+      "Contoh: 3 kg → 3 × 2.000 = 6.000.",
+      "Semua hasilnya kelipatan 2.000. Apakah 7.000 kelipatan 2.000?"
+    ],
+    "misconceptionTargets": ["codomain_as_range"]
+  },
+  {
+    "id": "M6-STORY-004", "module": "M6", "representation": "story",
+    "literacy": { "process": "reason", "context": "occupational" }, "difficulty": 3,
+    "prompt": "Biaya cetak foto di sebuah studio: f(x) = 2.000x + 3.000 rupiah untuk x lembar, x ∈ {1, 2, 3, 4, 5}. Rika punya Rp12.000. Paling banyak berapa lembar yang bisa ia cetak?",
+    "promptShort": "f(x) = 2.000x + 3.000, x ∈ {1, …, 5}. Uang Rp12.000. Paling banyak berapa lembar?",
+    "given": { "domain": [1, 2, 3, 4, 5], "formula": "2000x + 3000", "options": ["4 lembar", "5 lembar", "6 lembar"] },
+    "ask": "choice", "answer": 0,
+    "hints": [
+      "Hitung biaya untuk 4 lembar dan 5 lembar, lalu bandingkan dengan Rp12.000.",
+      "Contoh: 2 lembar → 2 × 2.000 + 3.000 = 7.000.",
+      "4 lembar = 11.000 (cukup), 5 lembar = 13.000 (tidak cukup)."
+    ]
+  },
+  {
+    "id": "M6-STORY-005", "module": "M6", "representation": "story",
+    "literacy": { "process": "formulate", "context": "scientific" }, "difficulty": 2,
+    "prompt": "Seekor siput mulai dari jarak 2 cm dari garis start dan merayap 3 cm setiap menit. Jarak siput setelah x menit, x ∈ {0, 1, 2, 3}. Kodomain: {2, 3, 5, 8, 9, 11, 12}. Tentukan range jaraknya.",
+    "promptShort": "Mulai 2 cm, tambah 3 cm per menit. x ∈ {0, 1, 2, 3}. Kodomain {2, 3, 5, 8, 9, 11, 12}. Range?",
+    "given": { "domain": [0, 1, 2, 3], "codomain": [2, 3, 5, 8, 9, 11, 12], "formula": "3x + 2" },
+    "ask": "range", "answer": [2, 5, 8, 11],
+    "hints": [
+      "Aturannya: jarak = 3 × menit + 2.",
+      "Contoh: menit ke-4 → 3 × 4 + 2 = 14 cm.",
+      "Jaraknya 2, 5, 8, dan 11."
+    ],
+    "misconceptionTargets": ["codomain_as_range"]
+  },
+  {
+    "id": "M6-STORY-006", "module": "M6", "representation": "story",
+    "literacy": { "process": "employ", "context": "societal" }, "difficulty": 2,
+    "prompt": "Tiket bus kota Rp4.000 per orang. Rombongan terdiri atas 1 sampai 4 orang. Kodomain: {4.000, 6.000, 8.000, 12.000, 16.000, 20.000}. Tentukan range biaya tiket rombongan.",
+    "promptShort": "f(x) = 4.000x, x ∈ {1, 2, 3, 4}. Kodomain {4.000, 6.000, 8.000, 12.000, 16.000, 20.000}. Range?",
+    "given": { "domain": [1, 2, 3, 4], "codomain": [4000, 6000, 8000, 12000, 16000, 20000], "formula": "4000x" },
+    "ask": "range", "answer": [4000, 8000, 12000, 16000],
+    "hints": [
+      "Kalikan Rp4.000 dengan banyak orang.",
+      "Contoh: 5 orang → 5 × 4.000 = 20.000 (tapi rombongan paling banyak 4 orang).",
+      "Biayanya 4.000, 8.000, 12.000, dan 16.000."
+    ],
+    "misconceptionTargets": ["codomain_as_range"]
+  },
+  {
+    "id": "M6-STORY-007", "module": "M6", "representation": "story",
+    "literacy": { "process": "interpret", "context": "personal" }, "difficulty": 3,
+    "prompt": "Tabungan Sinta setelah x minggu adalah f(x) = 5.000x + 20.000 rupiah, x ∈ {1, 2, 3, 4}. Sinta ingin membeli sepatu seharga Rp42.000. Kesimpulan mana yang tepat?",
+    "promptShort": "f(x) = 5.000x + 20.000, x ∈ {1, 2, 3, 4}. Sepatu Rp42.000. Cukup?",
+    "given": {
+      "domain": [1, 2, 3, 4], "formula": "5000x + 20000",
+      "options": ["Cukup di minggu ke-4.", "Belum cukup: tabungan paling banyak Rp40.000 di minggu ke-4.", "Cukup di minggu ke-3."]
+    },
+    "ask": "choice", "answer": 1,
+    "hints": [
+      "Hitung tabungan di minggu ke-4, minggu terakhir.",
+      "Contoh: minggu ke-1 → 5.000 + 20.000 = 25.000.",
+      "Minggu ke-4 → 20.000 + 20.000 = 40.000. Bandingkan dengan 42.000."
+    ]
+  },
+  {
+    "id": "M6-STORY-008", "module": "M6", "representation": "story",
+    "literacy": { "process": "reason", "context": "occupational" }, "difficulty": 3,
+    "prompt": "Pekerja pengemasan dibayar Rp15.000 per kotak, dan setiap hari mengemas 1 sampai 5 kotak. Kata Doni: \"Range upah harian adalah semua kelipatan Rp15.000.\" Pendapat mana yang tepat?",
+    "promptShort": "f(x) = 15.000x, x ∈ {1, …, 5}. Apakah range = semua kelipatan 15.000?",
+    "given": {
+      "domain": [1, 2, 3, 4, 5], "formula": "15000x",
+      "options": ["Doni benar.", "Doni kurang tepat: range hanya {15.000, 30.000, 45.000, 60.000, 75.000} karena domainnya hanya 1 sampai 5.", "Doni keliru: range-nya {1, 2, 3, 4, 5}."]
+    },
+    "ask": "choice", "answer": 1,
+    "hints": [
+      "Range bergantung pada domain. Berapa anggota domainnya?",
+      "Contoh: kalau domain hanya {1, 2}, range hanya dua angka.",
+      "Domain 1 sampai 5 → hanya 5 hasil: 15.000 sampai 75.000."
+    ]
+  }
+]

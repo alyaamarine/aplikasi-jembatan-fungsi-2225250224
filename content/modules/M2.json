@@ -1,0 +1,48 @@
+{
+  "id": "M2",
+  "title": "Fungsi atau Bukan?",
+  "intro": [
+    {
+      "text": "**Fungsi** itu relasi yang tertib: **setiap** anggota kiri punya **tepat satu** panah.",
+      "visual": { "type": "arrow", "domain": [1, 2, 3], "codomain": [4, 5, 6], "pairs": [[1, 4], [2, 5], [3, 6]], "showRange": false }
+    },
+    {
+      "text": "**Bukan fungsi** kalau ada anggota kiri yang **tidak punya panah**, atau punya **dua panah atau lebih**. Di sini 1 punya dua panah.",
+      "visual": { "type": "arrow", "domain": [1, 2, 3], "codomain": [4, 5, 6], "pairs": [[1, 4], [1, 5], [2, 5], [3, 6]], "showRange": false }
+    },
+    {
+      "text": "Tapi dua anggota kiri **boleh** menuju anggota kanan yang **sama**, dan anggota kanan **boleh** tidak kena panah. Ini tetap fungsi!",
+      "visual": { "type": "arrow", "domain": [1, 2, 3], "codomain": [5, 6, 7], "pairs": [[1, 5], [2, 5], [3, 6]], "showRange": false }
+    }
+  ],
+  "examples": [
+    {
+      "title": "Contoh: cek tiga relasi dari A = {1, 2, 3} ke B = {4, 5, 6}",
+      "steps": [
+        { "text": "Relasi 1: 1 → 4, 2 → 5, 3 → 6. Setiap anggota kiri punya tepat satu panah → **fungsi** ✓.", "visual": { "type": "arrow", "domain": [1, 2, 3], "codomain": [4, 5, 6], "pairs": [[1, 4], [2, 5], [3, 6]], "showRange": false } },
+        { "text": "Relasi 2: 1 → 4, 2 → 5, tetapi **3 tidak punya panah** → **bukan fungsi**.", "visual": { "type": "arrow", "domain": [1, 2, 3], "codomain": [4, 5, 6], "pairs": [[1, 4], [2, 5]], "showRange": false } },
+        { "text": "Relasi 3: **1 punya dua panah** (ke 4 dan ke 5) → **bukan fungsi**.", "visual": { "type": "arrow", "domain": [1, 2, 3], "codomain": [4, 5, 6], "pairs": [[1, 4], [1, 5], [2, 6], [3, 6]], "showRange": false } }
+      ]
+    }
+  ],
+  "practice": ["M2-FUNC-001", "M2-FUNC-002", "M2-FUNC-003", "M2-FIX-004", "M2-REASON-005", "M2-FUNC-006"],
+  "reflect": {
+    "check": "Cek setiap anggota kiri satu per satu: punya tepat satu panah?",
+    "explain": {
+      "prompt": "Kenapa relasi 1 → 5, 2 → 5, 3 → 6 tetap fungsi?",
+      "options": [
+        "Karena setiap anggota kiri tetap punya tepat satu panah.",
+        "Karena 5 angka ganjil.",
+        "Karena semua anggota kanan harus kena panah."
+      ],
+      "correct": 0,
+      "feedback": "Betul! Yang diperiksa adalah anggota kiri. Anggota kanan boleh dituju lebih dari sekali."
+    }
+  },
+  "variation": ["M2-STORY-007", "M2-STORY-008"],
+  "summary": [
+    "**Fungsi** = relasi di mana **setiap** anggota kiri punya **tepat satu** pasangan.",
+    "Bukan fungsi bila ada anggota kiri **tanpa panah** atau dengan **lebih dari satu panah**.",
+    "Anggota kanan **boleh** dituju berkali-kali atau tidak dituju sama sekali."
+  ]
+}

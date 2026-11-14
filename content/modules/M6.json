@@ -1,0 +1,44 @@
+{
+  "id": "M6",
+  "title": "Fungsi di Sekitar Kita",
+  "intro": [
+    { "text": "Ongkos kirim paket, harga kuota internet, tarif ojek… semuanya **fungsi**! Ada yang menjadi **domain** (misalnya berat atau jarak), ada **aturannya**, dan ada **hasilnya** (range)." },
+    { "text": "Langkah membaca soal cerita: (1) **tandai** angka penting, (2) tentukan **domain** dan **aturan**, (3) **hitung**, (4) **tafsirkan** range dalam cerita." },
+    { "text": "Tips: tekan **Ringkas** untuk melihat inti soal, dan **ketuk angka** di soal untuk menandainya. Soal yang panjang jadi lebih mudah dibaca." }
+  ],
+  "examples": [
+    {
+      "title": "Contoh: ongkos kirim paket",
+      "steps": [
+        { "text": "Soal: ongkos kirim Rp8.000 untuk 1 kg pertama, ditambah Rp3.000 untuk setiap kg berikutnya. Berat paket 1 sampai 4 kg. Berapa saja ongkos yang mungkin?" },
+        { "text": "**Tandai**: Rp8.000, Rp3.000, 1 sampai 4 kg. **Domain** = berat paket = {1, 2, 3, 4}." },
+        { "text": "**Aturan**: f(x) = 8.000 + 3.000(x − 1) = **3.000x + 5.000**." },
+        {
+          "text": "**Hitung**: f(1) = 8.000, f(2) = 11.000, f(3) = 14.000, f(4) = 17.000.",
+          "visual": { "type": "arrow", "domain": [1, 2, 3, 4], "codomain": [8000, 10000, 11000, 14000, 17000], "pairs": [[1, 8000], [2, 11000], [3, 14000], [4, 17000]], "showRange": true }
+        },
+        { "text": "**Tafsirkan**: ongkos yang mungkin hanya Rp8.000, Rp11.000, Rp14.000, dan Rp17.000. Ongkos Rp10.000 **tidak mungkin** terjadi." }
+      ]
+    }
+  ],
+  "practice": ["M6-STORY-001", "M6-STORY-002", "M6-STORY-003", "M6-STORY-004"],
+  "reflect": {
+    "check": "Cek kewajaran: apakah hasilmu masuk akal dalam cerita? Misalnya, tidak mungkin ada ongkos negatif atau orang setengah.",
+    "explain": {
+      "prompt": "Apa persamaan soal ongkos kirim dengan soal tiket bus kota?",
+      "options": [
+        "Keduanya: ambil domain dari cerita, masukkan ke aturan, hasilnya adalah range.",
+        "Keduanya tentang kendaraan.",
+        "Tidak ada persamaannya."
+      ],
+      "correct": 0,
+      "feedback": "Tepat! Ceritanya beda-beda, tapi polanya sama: domain → aturan → range."
+    }
+  },
+  "variation": ["M6-STORY-005", "M6-STORY-006", "M6-STORY-007", "M6-STORY-008"],
+  "summary": [
+    "Soal cerita: **tandai** angka penting, tentukan **domain** dan **aturan**.",
+    "**Range** = semua hasil yang mungkin dalam cerita. Angka di kodomain belum tentu terjadi.",
+    "Selalu **cek kewajaran** hasil dalam konteks cerita."
+  ]
+}

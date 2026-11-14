@@ -1,0 +1,145 @@
+[
+  {
+    "id": "M4-SUBST-001",
+    "module": "M4",
+    "representation": "formula",
+    "literacy": { "process": "employ", "context": "intra_math" },
+    "difficulty": 1,
+    "prompt": "Diketahui f(x) = 2x + 3 dengan domain {1, 2, 3} dan kodomain {5, 6, 7, 8, 9, 10}. Hitung nilai fungsinya, lalu tentukan range.",
+    "given": { "domain": [1, 2, 3], "codomain": [5, 6, 7, 8, 9, 10], "formula": "2x + 3" },
+    "ask": "range",
+    "answer": [5, 7, 9],
+    "hints": [
+      "Range = hasil-hasil yang tadi kamu hitung.",
+      "Contoh: kalau hasilnya 4 dan 6, range-nya {4, 6}.",
+      "Hasilmu tadi 5, 7, dan 9. Pilih ketiganya saja."
+    ],
+    "misconceptionTargets": ["codomain_as_range"]
+  },
+  {
+    "id": "M4-SUBST-002",
+    "module": "M4",
+    "representation": "formula",
+    "literacy": { "process": "employ", "context": "intra_math" },
+    "difficulty": 1,
+    "prompt": "Diketahui f(x) = 3x − 4 dengan domain {2, 3, 4} dan kodomain {1, 2, 3, 4, 5, 6, 7, 8}. Hitung nilai fungsinya, lalu tentukan range.",
+    "given": { "domain": [2, 3, 4], "codomain": [1, 2, 3, 4, 5, 6, 7, 8], "formula": "3x - 4" },
+    "ask": "range",
+    "answer": [2, 5, 8],
+    "hints": [
+      "Range = hasil-hasil yang tadi kamu hitung.",
+      "Contoh: 3 × 5 − 4 = 15 − 4 = 11.",
+      "Hasilmu tadi 2, 5, dan 8."
+    ],
+    "misconceptionTargets": ["codomain_as_range"]
+  },
+  {
+    "id": "M4-SUBST-003",
+    "module": "M4",
+    "representation": "formula",
+    "literacy": { "process": "employ", "context": "intra_math" },
+    "difficulty": 2,
+    "prompt": "Diketahui f(x) = −2x + 5 dengan domain {0, 1, 2, 3} dan kodomain {−1, 0, 1, 2, 3, 4, 5}. Hitung nilai fungsinya, lalu tentukan range.",
+    "given": { "domain": [0, 1, 2, 3], "codomain": [-1, 0, 1, 2, 3, 4, 5], "formula": "-2x + 5" },
+    "ask": "range",
+    "answer": [-1, 1, 3, 5],
+    "hints": [
+      "Range = hasil-hasil yang tadi kamu hitung, termasuk yang negatif.",
+      "Contoh: −2 × 4 + 5 = −8 + 5 = −3.",
+      "Hasilmu tadi 5, 3, 1, dan −1."
+    ],
+    "misconceptionTargets": ["codomain_as_range"]
+  },
+  {
+    "id": "M4-SUBST-004",
+    "module": "M4",
+    "representation": "formula",
+    "literacy": { "process": "employ", "context": "intra_math" },
+    "difficulty": 2,
+    "prompt": "Diketahui f(x) = 2x + 1 dengan domain {−2, −1, 0, 1} dan kodomain {−3, −2, −1, 0, 1, 2, 3}. Hitung nilai fungsinya, lalu tentukan range.",
+    "given": { "domain": [-2, -1, 0, 1], "codomain": [-3, -2, -1, 0, 1, 2, 3], "formula": "2x + 1" },
+    "ask": "range",
+    "answer": [-3, -1, 1, 3],
+    "hints": [
+      "Range = hasil-hasil yang tadi kamu hitung.",
+      "Contoh: 2 × (−3) + 1 = −6 + 1 = −5.",
+      "Hasilmu tadi −3, −1, 1, dan 3."
+    ],
+    "misconceptionTargets": ["codomain_as_range"]
+  },
+  {
+    "id": "M4-SUBST-005",
+    "module": "M4",
+    "representation": "formula",
+    "literacy": { "process": "employ", "context": "intra_math" },
+    "difficulty": 2,
+    "prompt": "Diketahui f(x) = x + 4 dengan domain {x | −3 ≤ x ≤ 0, x ∈ Z} dan kodomain {0, 1, 2, 3, 4, 5}. Hitung nilai fungsinya, lalu tentukan range.",
+    "given": { "domain": [-3, -2, -1, 0], "codomain": [0, 1, 2, 3, 4, 5], "formula": "x + 4" },
+    "ask": "range",
+    "answer": [1, 2, 3, 4],
+    "hints": [
+      "Ketuk notasi domain untuk melihat artinya: anggotanya −3, −2, −1, 0.",
+      "Contoh: −5 + 4 = −1.",
+      "Hasilmu tadi 1, 2, 3, dan 4."
+    ],
+    "misconceptionTargets": ["codomain_as_range"]
+  },
+  {
+    "id": "M4-SUBST-006",
+    "module": "M4",
+    "representation": "formula",
+    "literacy": { "process": "employ", "context": "intra_math" },
+    "difficulty": 3,
+    "prompt": "Diketahui f(x) = −4x + 1 dengan domain {−2, −1, 0, 1, 2} dan kodomain {−7, −3, 0, 1, 5, 9, 10}. Hitung nilai fungsinya, lalu tentukan range.",
+    "given": { "domain": [-2, -1, 0, 1, 2], "codomain": [-7, -3, 0, 1, 5, 9, 10], "formula": "-4x + 1" },
+    "ask": "range",
+    "answer": [-7, -3, 1, 5, 9],
+    "hints": [
+      "Range = hasil-hasil yang tadi kamu hitung.",
+      "Contoh: −4 × (−3) + 1 = 12 + 1 = 13.",
+      "Hasilmu tadi 9, 5, 1, −3, dan −7."
+    ],
+    "misconceptionTargets": ["codomain_as_range"]
+  },
+  {
+    "id": "M4-STORY-007",
+    "module": "M4",
+    "representation": "story",
+    "literacy": { "process": "formulate", "context": "scientific" },
+    "difficulty": 2,
+    "prompt": "Sebuah lilin mula-mula tingginya 12 cm. Setelah dinyalakan, lilin memendek 2 cm setiap jam. Jika x = lama menyala (jam), rumus mana yang tepat untuk tinggi lilin f(x)?",
+    "promptShort": "Awal 12 cm, berkurang 2 cm tiap jam. Rumus f(x)?",
+    "given": { "domain": [0, 1, 2, 3], "formula": "-2x + 12", "options": ["f(x) = 2x + 12", "f(x) = −2x + 12", "f(x) = 12x − 2"] },
+    "ask": "choice",
+    "answer": 1,
+    "hints": [
+      "Tingginya bertambah atau berkurang setiap jam?",
+      "Contoh: air 20 liter berkurang 3 liter tiap menit → f(x) = −3x + 20.",
+      "Mulai dari 12, lalu dikurangi 2 setiap jam: 12 − 2x, sama dengan −2x + 12."
+    ]
+  },
+  {
+    "id": "M4-STORY-008",
+    "module": "M4",
+    "representation": "story",
+    "literacy": { "process": "interpret", "context": "societal" },
+    "difficulty": 3,
+    "prompt": "Kas kelas untuk bakti sosial mula-mula 20 ribu rupiah dan bertambah 5 ribu setiap minggu: f(x) = 5x + 20, dengan x ∈ {1, 2, 3, 4} minggu. Rudi berkata: \"Dalam 4 minggu, kas kita bisa mencapai 50 ribu.\" Manakah yang benar?",
+    "promptShort": "f(x) = 5x + 20 (ribu), x ∈ {1, 2, 3, 4}. Bisakah kas mencapai 50 ribu?",
+    "given": {
+      "domain": [1, 2, 3, 4], "formula": "5x + 20",
+      "options": [
+        "Rudi benar, kas minggu ke-4 adalah 50 ribu.",
+        "Rudi keliru. Range = {25, 30, 35, 40}, jadi kas paling banyak 40 ribu.",
+        "Rudi keliru, kas minggu ke-4 adalah 45 ribu."
+      ]
+    },
+    "ask": "choice",
+    "answer": 1,
+    "hints": [
+      "Hitung f(1), f(2), f(3), dan f(4).",
+      "Contoh: f(1) = 5 × 1 + 20 = 25.",
+      "f(4) = 5 × 4 + 20 = 20 + 20 = …"
+    ]
+  }
+]

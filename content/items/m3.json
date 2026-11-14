@@ -1,0 +1,158 @@
+[
+  {
+    "id": "M3-RANGE-001",
+    "module": "M3",
+    "representation": "arrow",
+    "literacy": { "process": "employ", "context": "intra_math" },
+    "difficulty": 1,
+    "prompt": "Perhatikan diagram panah dari A = {1, 2, 3} ke B = {2, 4, 6, 8}. Tentukan range-nya.",
+    "given": { "domain": [1, 2, 3], "codomain": [2, 4, 6, 8], "pairs": [[1, 2], [2, 4], [3, 6]] },
+    "ask": "range",
+    "answer": [2, 4, 6],
+    "hints": [
+      "Angka mana di himpunan B yang kena panah?",
+      "Contoh: kalau panah hanya menuju 5 dan 7, range-nya {5, 7}.",
+      "Panah menuju 2, 4, dan 6. Apakah 8 kena panah?"
+    ],
+    "misconceptionTargets": ["codomain_as_range"],
+    "explainPrompt": "Angka 8 ada di kodomain tapi bukan range, karena …"
+  },
+  {
+    "id": "M3-RANGE-002",
+    "module": "M3",
+    "representation": "pairs",
+    "literacy": { "process": "interpret", "context": "intra_math" },
+    "difficulty": 2,
+    "prompt": "Fungsi f: A → B dengan A = {1, 2, 3, 4} dan B = {1, 2, 3, 4, 5} dinyatakan sebagai {(1, 2), (2, 3), (3, 4), (4, 5)}. Tentukan range f.",
+    "given": { "domain": [1, 2, 3, 4], "codomain": [1, 2, 3, 4, 5], "pairs": [[1, 2], [2, 3], [3, 4], [4, 5]] },
+    "ask": "range",
+    "answer": [2, 3, 4, 5],
+    "hints": [
+      "Di pasangan (x, y), range diambil dari angka yang mana: depan atau belakang?",
+      "Contoh: {(1, 7), (2, 9)} → range-nya {7, 9}.",
+      "Angka belakangnya 2, 3, 4, 5. Apakah 1 pernah muncul di belakang?"
+    ],
+    "misconceptionTargets": ["codomain_as_range", "domain_as_range"]
+  },
+  {
+    "id": "M3-RANGE-003",
+    "module": "M3",
+    "representation": "story",
+    "literacy": { "process": "interpret", "context": "personal" },
+    "difficulty": 2,
+    "prompt": "Satu bungkus permen berisi 3 permen. Rina membeli 1, 2, atau 3 bungkus. Banyak permen yang mungkin ia dapat dipilih dari B = {3, 4, 6, 8, 9}. Tentukan range banyak permen.",
+    "promptShort": "Banyak permen = 3 × banyak bungkus. Bungkus: {1, 2, 3}. Kodomain B = {3, 4, 6, 8, 9}. Range?",
+    "given": { "domain": [1, 2, 3], "codomain": [3, 4, 6, 8, 9], "formula": "3x" },
+    "ask": "range",
+    "answer": [3, 6, 9],
+    "hints": [
+      "Hitung banyak permen untuk 1 bungkus, 2 bungkus, lalu 3 bungkus.",
+      "Contoh: kalau 1 bungkus berisi 5, maka 2 bungkus berisi 10.",
+      "3 × 1 = 3, 3 × 2 = 6, lalu 3 × 3 = …"
+    ],
+    "misconceptionTargets": ["codomain_as_range"],
+    "explainPrompt": "Apakah Rina bisa mendapat 4 permen? Jelaskan."
+  },
+  {
+    "id": "M3-RANGE-004",
+    "module": "M3",
+    "representation": "table",
+    "literacy": { "process": "employ", "context": "intra_math" },
+    "difficulty": 1,
+    "prompt": "Tabel di bawah menunjukkan fungsi f dari A = {1, 2, 3} ke B = {4, 5, 6, 7, 8}. Tentukan range f.",
+    "given": { "domain": [1, 2, 3], "codomain": [4, 5, 6, 7, 8], "pairs": [[1, 5], [2, 6], [3, 7]] },
+    "ask": "range",
+    "answer": [5, 6, 7],
+    "hints": [
+      "Di tabel, range ada di kolom f(x), bukan di kolom x.",
+      "Contoh: kalau kolom f(x) berisi 9 dan 11, range-nya {9, 11}.",
+      "Kolom f(x) berisi 5, 6, dan 7. Apakah 4 dan 8 muncul di kolom itu?"
+    ],
+    "misconceptionTargets": ["codomain_as_range", "domain_as_range"]
+  },
+  {
+    "id": "M3-DOMAIN-005",
+    "module": "M3",
+    "representation": "pairs",
+    "literacy": { "process": "employ", "context": "intra_math" },
+    "difficulty": 1,
+    "prompt": "Fungsi f dinyatakan sebagai {(2, 5), (4, 9), (6, 13)} dengan kodomain {5, 7, 9, 11, 13}. Tentukan domain f.",
+    "given": { "domain": [2, 4, 6], "codomain": [5, 7, 9, 11, 13], "pairs": [[2, 5], [4, 9], [6, 13]] },
+    "ask": "domain",
+    "answer": [2, 4, 6],
+    "hints": [
+      "Domain diambil dari angka depan atau angka belakang di pasangan (x, y)?",
+      "Contoh: {(1, 10), (3, 30)} → domain-nya {1, 3}.",
+      "Angka depannya 2, 4, dan …"
+    ],
+    "misconceptionTargets": ["swapped_pair"]
+  },
+  {
+    "id": "M3-REASON-006",
+    "module": "M3",
+    "representation": "arrow",
+    "literacy": { "process": "reason", "context": "intra_math" },
+    "difficulty": 2,
+    "prompt": "Pada diagram panah dari A = {1, 2, 3} ke B = {2, 3, 4, 5}, Dina berkata: \"Range-nya {2, 3, 4, 5}, karena semua angka itu ada di sebelah kanan.\" Manakah pendapat yang benar?",
+    "given": {
+      "domain": [1, 2, 3], "codomain": [2, 3, 4, 5], "pairs": [[1, 2], [2, 3], [3, 4]],
+      "options": [
+        "Dina benar, semua angka di kanan adalah range.",
+        "Dina keliru. Range = {2, 3, 4}, karena 5 tidak kena panah.",
+        "Dina keliru. Range = {1, 2, 3}, karena itu himpunan kiri."
+      ]
+    },
+    "ask": "choice",
+    "answer": 1,
+    "hints": [
+      "Range itu semua angka di kanan, atau hanya yang kena panah?",
+      "Contoh: kalau 4 di kanan tidak kena panah, 4 bukan range.",
+      "Lihat angka 5. Apakah ada panah yang menuju 5?"
+    ],
+    "misconceptionTargets": ["codomain_as_range"]
+  },
+  {
+    "id": "M3-STORY-007",
+    "module": "M3",
+    "representation": "story",
+    "literacy": { "process": "formulate", "context": "personal" },
+    "difficulty": 3,
+    "prompt": "Satu kotak berisi 4 kue. Ibu membeli 1, 2, 3, atau 4 kotak untuk arisan. Nampan di rumah bisa diisi {4, 6, 8, 10, 12, 14, 16} kue. Nyatakan sebagai fungsi, lalu tentukan range banyak kue.",
+    "promptShort": "Banyak kue = 4 × banyak kotak. Kotak: {1, 2, 3, 4}. Kodomain: {4, 6, 8, 10, 12, 14, 16}. Range?",
+    "given": { "domain": [1, 2, 3, 4], "codomain": [4, 6, 8, 10, 12, 14, 16], "formula": "4x" },
+    "ask": "range",
+    "answer": [4, 8, 12, 16],
+    "hints": [
+      "Domain-nya banyak kotak. Aturannya: banyak kue = 4 × banyak kotak.",
+      "Contoh: kalau 1 kotak berisi 5 kue, 2 kotak berisi 10 kue.",
+      "4 × 1 = 4, 4 × 2 = 8, 4 × 3 = 12, 4 × 4 = …"
+    ],
+    "misconceptionTargets": ["codomain_as_range"],
+    "explainPrompt": "Mungkinkah Ibu punya tepat 10 kue? Kenapa?"
+  },
+  {
+    "id": "M3-REASON-008",
+    "module": "M3",
+    "representation": "story",
+    "literacy": { "process": "reason", "context": "scientific" },
+    "difficulty": 3,
+    "prompt": "Tinggi tanaman (cm) setelah x minggu adalah f(x) = 2x + 3, untuk x ∈ {0, 1, 2, 3}. Kodomainnya {3, 4, 5, 6, 7, 8, 9}. Riko berkata: \"Tinggi 6 cm pasti pernah terjadi, karena 6 ada di kodomain.\" Manakah yang benar?",
+    "promptShort": "f(x) = 2x + 3, x ∈ {0, 1, 2, 3}. Kodomain {3, …, 9}. Apakah 6 pasti range?",
+    "given": {
+      "domain": [0, 1, 2, 3], "codomain": [3, 4, 5, 6, 7, 8, 9], "formula": "2x + 3",
+      "options": [
+        "Riko benar, karena 6 ada di kodomain.",
+        "Riko keliru. Range = {3, 5, 7, 9}, jadi 6 tidak pernah menjadi tinggi tanaman.",
+        "Riko benar, karena semua angka dari 3 sampai 9 pasti dilewati."
+      ]
+    },
+    "ask": "choice",
+    "answer": 1,
+    "hints": [
+      "Hitung dulu tinggi tanaman untuk x = 0, 1, 2, 3.",
+      "Contoh: f(0) = 2 × 0 + 3 = 3.",
+      "f(1) = 5, f(2) = 7, f(3) = 9. Apakah 6 ada di antara hasil itu?"
+    ],
+    "misconceptionTargets": ["codomain_as_range"]
+  }
+]

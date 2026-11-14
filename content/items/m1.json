@@ -1,0 +1,119 @@
+[
+  {
+    "id": "M1-DRAW-001", "module": "M1", "representation": "arrow",
+    "literacy": { "process": "employ", "context": "intra_math" }, "difficulty": 1,
+    "prompt": "Gambar panah relasi \"satu kurangnya dari\" dari A = {1, 2, 3} ke B = {2, 3, 4, 5}.",
+    "given": { "domain": [1, 2, 3], "codomain": [2, 3, 4, 5] },
+    "ask": "draw", "answer": [[1, 2], [2, 3], [3, 4]],
+    "hints": [
+      "1 adalah satu kurangnya dari angka berapa?",
+      "Contoh: 6 satu kurangnya dari 7, jadi panah 6 → 7.",
+      "Panahnya: 1 → 2, 2 → 3, lalu 3 → …"
+    ]
+  },
+  {
+    "id": "M1-PAIRS-002", "module": "M1", "representation": "arrow",
+    "literacy": { "process": "employ", "context": "intra_math" }, "difficulty": 1,
+    "prompt": "Perhatikan diagram panah dari A = {1, 2, 3} ke B = {3, 4, 5}. Manakah himpunan pasangan berurutannya?",
+    "given": {
+      "domain": [1, 2, 3], "codomain": [3, 4, 5], "pairs": [[1, 3], [2, 4], [3, 5]],
+      "options": ["{(1, 3), (2, 4), (3, 5)}", "{(3, 1), (4, 2), (5, 3)}", "{1, 2, 3, 4, 5}"]
+    },
+    "ask": "choice", "answer": 0,
+    "hints": [
+      "Di pasangan (x, y), angka depan dari himpunan kiri atau kanan?",
+      "Contoh: panah 7 → 9 ditulis (7, 9).",
+      "Panah 1 → 3 ditulis (1, 3). Pilih yang diawali (1, 3)."
+    ],
+    "misconceptionTargets": ["swapped_pair"]
+  },
+  {
+    "id": "M1-DRAW-003", "module": "M1", "representation": "pairs",
+    "literacy": { "process": "employ", "context": "intra_math" }, "difficulty": 2,
+    "prompt": "Gambar diagram panah dari pasangan berurutan di bawah, dengan A = {1, 2, 3} dan B = {2, 4, 6, 8}.",
+    "given": { "domain": [1, 2, 3], "codomain": [2, 4, 6, 8], "pairs": [[1, 2], [2, 4], [3, 6]] },
+    "ask": "draw", "answer": [[1, 2], [2, 4], [3, 6]],
+    "hints": [
+      "Setiap pasangan (x, y) menjadi satu panah dari x ke y.",
+      "Contoh: (5, 7) berarti panah dari 5 ke 7.",
+      "Buat panah 1 → 2, 2 → 4, dan 3 → 6."
+    ]
+  },
+  {
+    "id": "M1-REASON-004", "module": "M1", "representation": "pairs",
+    "literacy": { "process": "reason", "context": "intra_math" }, "difficulty": 1,
+    "prompt": "Pada relasi dari A = {2, 3} ke B = {5, 6}, ada panah dari 2 ke 5. Temanmu menuliskannya sebagai (5, 2). Apakah benar?",
+    "given": {
+      "options": ["Benar, urutan tidak penting.", "Salah, seharusnya (2, 5): angka depan dari himpunan kiri.", "Salah, seharusnya {2, 5}."]
+    },
+    "ask": "choice", "answer": 1,
+    "hints": [
+      "Dalam pasangan berurutan, urutan itu penting.",
+      "Contoh: panah 3 → 8 ditulis (3, 8), bukan (8, 3).",
+      "Angka 2 dari himpunan kiri, jadi harus di depan."
+    ],
+    "misconceptionTargets": ["swapped_pair"]
+  },
+  {
+    "id": "M1-STORY-005", "module": "M1", "representation": "story",
+    "literacy": { "process": "formulate", "context": "personal" }, "difficulty": 2,
+    "prompt": "Andi suka bakso. Beni suka soto dan bakso. Caca suka mi ayam. Gambar panah relasi \"makanan kesukaan\" dari himpunan anak ke himpunan makanan.",
+    "promptShort": "Relasi \"makanan kesukaan\". Anak: Andi, Beni, Caca. Beni punya dua kesukaan.",
+    "given": { "domain": ["Andi", "Beni", "Caca"], "codomain": ["Bakso", "Soto", "Mi ayam", "Nasi goreng"] },
+    "ask": "draw", "answer": [["Andi", "Bakso"], ["Beni", "Soto"], ["Beni", "Bakso"], ["Caca", "Mi ayam"]],
+    "hints": [
+      "Baca kalimatnya satu per satu: siapa suka apa?",
+      "Contoh: \"Dodi suka sate\" → panah Dodi → Sate.",
+      "Beni punya dua panah: ke Soto dan ke Bakso."
+    ],
+    "explainPrompt": "Kenapa Nasi goreng tidak punya panah?"
+  },
+  {
+    "id": "M1-RULE-006", "module": "M1", "representation": "pairs",
+    "literacy": { "process": "interpret", "context": "intra_math" }, "difficulty": 3,
+    "prompt": "Relasi dari A = {2, 3, 4} ke B = {4, 6, 8, 9} ditulis {(2, 4), (3, 6), (4, 8)}. Nama relasi yang tepat adalah …",
+    "given": {
+      "domain": [2, 3, 4], "codomain": [4, 6, 8, 9], "pairs": [[2, 4], [3, 6], [4, 8]],
+      "options": ["\"setengah dari\"", "\"dua kali dari\"", "\"kurang 2 dari\""]
+    },
+    "ask": "choice", "answer": 0,
+    "hints": [
+      "Coba bacakan pasangan (2, 4) dalam kalimat: \"2 adalah … dari 4\".",
+      "Contoh: (5, 10) dibaca \"5 adalah setengah dari 10\".",
+      "Cek pasangan (3, 6): apakah 3 setengah dari 6? Apakah 3 kurang 2 dari 6?"
+    ]
+  },
+  {
+    "id": "M1-STORY-007", "module": "M1", "representation": "story",
+    "literacy": { "process": "formulate", "context": "societal" }, "difficulty": 2,
+    "prompt": "Di sebuah RT, keluarga Pak Ali punya 2 sepeda motor, keluarga Bu Rina punya 1, dan keluarga Pak Joko punya 2. Gambar panah relasi \"banyak motor\" dari keluarga ke bilangan.",
+    "promptShort": "Relasi \"banyak motor\": Pak Ali 2, Bu Rina 1, Pak Joko 2.",
+    "given": { "domain": ["Pak Ali", "Bu Rina", "Pak Joko"], "codomain": [0, 1, 2, 3] },
+    "ask": "draw", "answer": [["Pak Ali", 2], ["Bu Rina", 1], ["Pak Joko", 2]],
+    "hints": [
+      "Setiap keluarga dipasangkan dengan banyak motornya.",
+      "Contoh: keluarga yang punya 3 motor → panah ke 3.",
+      "Pak Ali → 2, Bu Rina → 1, Pak Joko → …"
+    ]
+  },
+  {
+    "id": "M1-REASON-008", "module": "M1", "representation": "story",
+    "literacy": { "process": "reason", "context": "scientific" }, "difficulty": 3,
+    "prompt": "Suhu udara: Senin 30°C, Selasa 31°C, Rabu 30°C. Nadia menulis relasi \"suhu pada hari\" dari himpunan hari sebagai {(30, Senin), (31, Selasa), (30, Rabu)}. Manakah yang benar?",
+    "promptShort": "Relasi dari himpunan HARI ke suhu. Nadia menulis (30, Senin), … Benarkah?",
+    "given": {
+      "options": [
+        "Nadia benar.",
+        "Nadia keliru: hari harus di depan, yaitu (Senin, 30), (Selasa, 31), (Rabu, 30).",
+        "Nadia keliru: suhu yang sama tidak boleh muncul dua kali."
+      ]
+    },
+    "ask": "choice", "answer": 1,
+    "hints": [
+      "Relasinya DARI himpunan hari. Jadi apa yang ditulis di depan?",
+      "Contoh: relasi dari siswa ke nilai ditulis (Ani, 80).",
+      "Hari di depan, suhu di belakang. Suhu yang sama boleh muncul lagi."
+    ],
+    "misconceptionTargets": ["swapped_pair"]
+  }
+]

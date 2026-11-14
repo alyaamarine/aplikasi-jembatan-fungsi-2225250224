@@ -1,0 +1,30 @@
+# Dependensi & hasil build
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+android/app/build/
+android/build/
+android/.gradle/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/local.properties
+
+# Rahasia penandatanganan APK — JANGAN PERNAH di-commit
+*.keystore
+*.jks
+keystore.properties
+
+# APK & data penelitian (data siswa tidak boleh masuk repositori)
+rilis/
+analisis/data/
+*.csv
+
+# Hasil uji & file sementara
+tests/e2e/shots/
+.vite/
+*.log
+.DS_Store
+Thumbs.db

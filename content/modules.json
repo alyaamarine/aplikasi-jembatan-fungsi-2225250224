@@ -1,0 +1,8 @@
+[
+  { "id": "M1", "meeting": 1, "title": "Apa itu Relasi?", "goal": "Menyajikan relasi dalam diagram panah, pasangan berurutan, dan diagram Kartesius.", "lab": "canvas" },
+  { "id": "M2", "meeting": 1, "title": "Fungsi atau Bukan?", "goal": "Menentukan apakah relasi merupakan fungsi beserta alasannya.", "lab": "islands" },
+  { "id": "M3", "meeting": 2, "title": "Domain, Kodomain, Range", "goal": "Membedakan kodomain dan range: range hanya yang kena panah.", "lab": "machine" },
+  { "id": "M4", "meeting": 2, "title": "Dari Rumus ke Diagram", "goal": "Menghitung f(x) = ax + b langkah demi langkah, termasuk bilangan negatif.", "lab": "generator" },
+  { "id": "M5", "meeting": 3, "title": "Membaca Grafik", "goal": "Membaca domain di sumbu-X dan range di sumbu-Y.", "lab": "graph3d" },
+  { "id": "M6", "meeting": 3, "title": "Fungsi di Sekitar Kita", "goal": "Memodelkan dan menafsirkan fungsi dari soal cerita.", "lab": "delivery" }
+]

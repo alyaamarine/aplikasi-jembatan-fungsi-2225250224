@@ -1,0 +1,18 @@
+{
+  "set_braces":   { "symbol": "{ }", "formal": "himpunan", "casual": "kumpulan", "validated": false },
+  "member_of":    { "symbol": "∈", "formal": "anggota dari", "casual": "termasuk di dalam", "validated": false },
+  "not_member":   { "symbol": "∉", "formal": "bukan anggota dari", "casual": "tidak termasuk di dalam", "validated": false },
+  "such_that":    { "symbol": "|", "formal": "dengan syarat", "casual": "yang memenuhi syarat", "validated": false },
+  "lt":           { "symbol": "<", "formal": "kurang dari", "casual": "lebih kecil dari", "validated": false },
+  "gt":           { "symbol": ">", "formal": "lebih dari", "casual": "lebih besar dari", "validated": false },
+  "le":           { "symbol": "≤", "formal": "kurang dari atau sama dengan", "casual": "paling besar (boleh sama)", "validated": false },
+  "ge":           { "symbol": "≥", "formal": "lebih dari atau sama dengan", "casual": "paling kecil (boleh sama)", "validated": false },
+  "naturals":     { "symbol": "N", "formal": "bilangan asli", "casual": "1, 2, 3, … (angka untuk menghitung)", "validated": false },
+  "wholes":       { "symbol": "bilangan cacah", "formal": "bilangan cacah", "casual": "0, 1, 2, 3, …", "validated": false },
+  "integers":     { "symbol": "Z", "formal": "bilangan bulat", "casual": "…, −2, −1, 0, 1, 2, … (tanpa pecahan)", "validated": false },
+  "reals":        { "symbol": "R", "formal": "bilangan real", "casual": "semua angka, termasuk pecahan dan desimal", "validated": false },
+  "ordered_pair": { "symbol": "(x, y)", "formal": "pasangan berurutan", "casual": "pasangan: depan dari himpunan kiri, belakang dari himpunan kanan", "validated": false },
+  "mapping":      { "symbol": "f: A → B", "formal": "fungsi f dari A ke B", "casual": "aturan f yang memasangkan setiap anggota A ke B", "validated": false },
+  "fx":           { "symbol": "f(x)", "formal": "nilai fungsi di x", "casual": "hasil mesin f kalau dimasukkan x", "validated": false },
+  "rule":         { "symbol": "f: x → 2x + 1", "formal": "rumus fungsi", "casual": "setiap x diubah jadi 2 kali x tambah 1", "validated": false }
+}

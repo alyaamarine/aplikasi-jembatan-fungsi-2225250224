@@ -1,0 +1,47 @@
+{
+  "id": "M1",
+  "title": "Apa itu Relasi?",
+  "intro": [
+    {
+      "text": "Di kelasmu ada daftar siswa dan daftar ekskul. Setiap siswa memilih ekskul. Hubungan **memilih ekskul** itu disebut **relasi**.",
+      "visual": { "type": "arrow", "domain": ["Ani", "Budi", "Cici"], "codomain": ["Pramuka", "PMR", "Futsal"], "pairs": [["Ani", "PMR"], ["Budi", "Futsal"], ["Cici", "PMR"]], "showRange": false }
+    },
+    {
+      "text": "Relasi bisa ditulis sebagai **pasangan berurutan** (x, y): yang **depan** dari himpunan kiri, yang **belakang** dari himpunan kanan. Contoh: {(Ani, PMR), (Budi, Futsal), (Cici, PMR)}."
+    },
+    {
+      "text": "Relasi juga bisa digambar sebagai **titik** pada diagram Kartesius. Pasangan (1, 2) artinya 1 langkah ke kanan, 2 langkah ke atas. Kita pelajari lebih dalam di M5.",
+      "visual": { "type": "cartesian", "points": [[1, 2], [2, 4], [3, 6]] }
+    }
+  ],
+  "examples": [
+    {
+      "title": "Contoh: relasi \"setengah dari\" dari A = {2, 3, 4} ke B = {4, 6, 8, 9}",
+      "steps": [
+        { "text": "2 adalah setengah dari 4. Jadi gambar panah **2 → 4**.", "visual": { "type": "arrow", "domain": [2, 3, 4], "codomain": [4, 6, 8, 9], "pairs": [[2, 4]], "showRange": false } },
+        { "text": "3 setengah dari 6 → panah **3 → 6**. 4 setengah dari 8 → panah **4 → 8**.", "visual": { "type": "arrow", "domain": [2, 3, 4], "codomain": [4, 6, 8, 9], "pairs": [[2, 4], [3, 6], [4, 8]], "showRange": false } },
+        { "text": "Pasangan berurutannya: **{(2, 4), (3, 6), (4, 8)}**. Angka 9 tidak punya pasangan, dan itu tidak apa-apa.", "visual": { "type": "arrow", "domain": [2, 3, 4], "codomain": [4, 6, 8, 9], "pairs": [[2, 4], [3, 6], [4, 8]], "showRange": false } }
+      ]
+    }
+  ],
+  "practice": ["M1-DRAW-001", "M1-PAIRS-002", "M1-REASON-004", "M1-DRAW-003", "M1-STORY-005", "M1-RULE-006"],
+  "reflect": {
+    "check": "Cek: di setiap pasangan (x, y), apakah yang di depan selalu dari himpunan kiri?",
+    "explain": {
+      "prompt": "Kenapa angka 9 pada contoh tadi tidak punya pasangan?",
+      "options": [
+        "Tidak ada anggota A yang merupakan setengah dari 9, dan anggota kanan memang boleh tidak punya pasangan.",
+        "Karena 9 lupa digambar.",
+        "Karena relasi hanya boleh sampai angka 8."
+      ],
+      "correct": 0,
+      "feedback": "Tepat! Relasi hanya memasangkan anggota yang cocok dengan aturannya."
+    }
+  },
+  "variation": ["M1-STORY-007", "M1-REASON-008"],
+  "summary": [
+    "**Relasi** = aturan yang memasangkan anggota himpunan kiri dengan anggota himpunan kanan.",
+    "Relasi bisa disajikan sebagai **diagram panah**, **pasangan berurutan**, dan **diagram Kartesius**.",
+    "Pada (x, y), **x dari himpunan kiri** dan **y dari himpunan kanan**. Urutannya penting!"
+  ]
+}

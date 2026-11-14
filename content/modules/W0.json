@@ -1,0 +1,28 @@
+{
+  "id": "W0",
+  "title": "Pemanasan Bilangan Negatif",
+  "intro": [
+    { "text": "Pemanasan singkat (±7 menit) sebelum M4. Kita latih **tanda** pada perkalian dan penjumlahan, karena di sinilah kesalahan paling sering terjadi." },
+    { "text": "**Perkalian:** negatif × negatif = **positif**; negatif × positif = **negatif**. Hitung angkanya dulu, lalu tentukan tandanya." },
+    { "text": "**Penjumlahan:** bayangkan garis bilangan. **+** artinya maju ke kanan, **−** artinya mundur ke kiri. Untuk soal campuran, **kalikan dulu**, baru tambah/kurang." }
+  ],
+  "examples": [
+    {
+      "title": "Contoh: −4 × (−3) + 2",
+      "steps": [
+        { "text": "Kalikan dulu: 4 × 3 = 12. Tandanya negatif × negatif = **positif**, jadi −4 × (−3) = **12**." },
+        { "text": "Lalu tambah: 12 + 2 = **14**." }
+      ]
+    }
+  ],
+  "practice": ["W0-VALUE-001", "W0-VALUE-002", "W0-VALUE-003", "W0-VALUE-004", "W0-VALUE-005", "W0-VALUE-006"],
+  "practiceLabel": "Pemanasan",
+  "summary": [
+    "Negatif × negatif = **positif**; negatif × positif = **negatif**.",
+    "Tambah = maju, kurang = mundur di garis bilangan.",
+    "Soal campuran: **kalikan dulu**, baru tambah/kurang."
+  ],
+  "loadRating": false,
+  "doneTitle": "Pemanasan selesai 🎉",
+  "doneText": "Kamu siap untuk M4 Dari Rumus ke Diagram!"
+}

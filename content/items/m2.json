@@ -1,0 +1,114 @@
+[
+  {
+    "id": "M2-FUNC-001", "module": "M2", "representation": "arrow",
+    "literacy": { "process": "employ", "context": "intra_math" }, "difficulty": 1,
+    "prompt": "Apakah relasi pada diagram panah dari A = {1, 2, 3} ke B = {2, 3, 4, 5} ini merupakan fungsi?",
+    "given": { "domain": [1, 2, 3], "codomain": [2, 3, 4, 5], "pairs": [[1, 2], [2, 3], [3, 4]] },
+    "ask": "is_function", "answer": true,
+    "hints": [
+      "Cek setiap anggota kiri: berapa banyak panahnya?",
+      "Contoh: kalau setiap anggota kiri punya tepat 1 panah, itu fungsi.",
+      "1, 2, dan 3 masing-masing punya tepat satu panah. Angka 5 di kanan boleh tidak kena panah."
+    ]
+  },
+  {
+    "id": "M2-FUNC-002", "module": "M2", "representation": "pairs",
+    "literacy": { "process": "employ", "context": "intra_math" }, "difficulty": 1,
+    "prompt": "Relasi dari A = {1, 2} ke B = {3, 4, 5} ditulis sebagai pasangan berurutan di bawah. Apakah relasi ini fungsi?",
+    "given": { "domain": [1, 2], "codomain": [3, 4, 5], "pairs": [[1, 3], [1, 4], [2, 5]] },
+    "ask": "is_function", "answer": false,
+    "hints": [
+      "Hitung berapa kali angka 1 muncul di depan.",
+      "Contoh: (7, 1) dan (7, 2) berarti 7 punya dua pasangan.",
+      "Angka 1 punya dua pasangan: 3 dan 4. Boleh tidak dalam fungsi?"
+    ]
+  },
+  {
+    "id": "M2-FUNC-003", "module": "M2", "representation": "arrow",
+    "literacy": { "process": "reason", "context": "intra_math" }, "difficulty": 1,
+    "prompt": "Pada diagram dari A = {1, 2, 3} ke B = {5, 6}, semua panah menuju 5. Apakah relasi ini fungsi?",
+    "given": { "domain": [1, 2, 3], "codomain": [5, 6], "pairs": [[1, 5], [2, 5], [3, 5]] },
+    "ask": "is_function", "answer": true,
+    "hints": [
+      "Yang dicek anggota KIRI: apakah masing-masing punya tepat satu panah?",
+      "Contoh: semua siswa memilih ekskul yang sama tetap boleh, asal tiap siswa memilih satu.",
+      "1, 2, 3 masing-masing punya satu panah. Banyak panah menuju 5 itu boleh."
+    ],
+    "misconceptionTargets": ["many_to_one_not_function"]
+  },
+  {
+    "id": "M2-FIX-004", "module": "M2", "representation": "arrow",
+    "literacy": { "process": "reason", "context": "intra_math" }, "difficulty": 2,
+    "prompt": "Gambar panah relasi \"setengah dari\" dari A = {1, 2, 3} ke B = {2, 4, 5, 6} supaya menjadi fungsi.",
+    "given": { "domain": [1, 2, 3], "codomain": [2, 4, 5, 6] },
+    "ask": "draw", "answer": [[1, 2], [2, 4], [3, 6]],
+    "hints": [
+      "1 adalah setengah dari angka berapa?",
+      "Contoh: 4 setengah dari 8, jadi panah 4 → 8.",
+      "Panahnya 1 → 2, 2 → 4, 3 → 6. Angka 5 tidak dipakai."
+    ]
+  },
+  {
+    "id": "M2-REASON-005", "module": "M2", "representation": "pairs",
+    "literacy": { "process": "reason", "context": "intra_math" }, "difficulty": 2,
+    "prompt": "Ina berkata: \"Relasi {(1, 7), (2, 7), (3, 8)} dari A = {1, 2, 3} bukan fungsi, karena dua anggota menuju 7.\" Manakah yang benar?",
+    "given": {
+      "options": [
+        "Ina benar.",
+        "Ina keliru: setiap anggota A tetap punya tepat satu pasangan, jadi ini fungsi.",
+        "Ina keliru: ini bukan relasi sama sekali."
+      ]
+    },
+    "ask": "choice", "answer": 1,
+    "hints": [
+      "Syarat fungsi dicek dari himpunan kiri atau kanan?",
+      "Contoh: {(a, 1), (b, 1)} tetap fungsi karena a dan b masing-masing punya satu pasangan.",
+      "1 → 7, 2 → 7, 3 → 8: tiap anggota A punya tepat satu pasangan."
+    ],
+    "misconceptionTargets": ["many_to_one_not_function"]
+  },
+  {
+    "id": "M2-FUNC-006", "module": "M2", "representation": "table",
+    "literacy": { "process": "interpret", "context": "intra_math" }, "difficulty": 2,
+    "prompt": "Tabel ini menunjukkan relasi dari A = {1, 2, 3} ke B = {4, 5, 6, 7}. Apakah relasi ini fungsi?",
+    "given": { "domain": [1, 2, 3], "codomain": [4, 5, 6, 7], "pairs": [[1, 4], [2, 5], [2, 6], [3, 7]] },
+    "ask": "is_function", "answer": false,
+    "hints": [
+      "Lihat kolom x: apakah ada angka yang muncul dua kali?",
+      "Contoh: kalau x = 5 muncul dua kali dengan hasil berbeda, itu bukan fungsi.",
+      "x = 2 muncul dua kali: pasangannya 5 dan 6."
+    ]
+  },
+  {
+    "id": "M2-STORY-007", "module": "M2", "representation": "story",
+    "literacy": { "process": "formulate", "context": "personal" }, "difficulty": 3,
+    "prompt": "Setiap siswa kelas 8A mempunyai tepat satu nomor absen dari 1 sampai 32. Apakah relasi \"nomor absen\" dari himpunan siswa ke himpunan bilangan 1–32 merupakan fungsi?",
+    "promptShort": "Setiap siswa → tepat satu nomor absen. Apakah fungsi?",
+    "given": {},
+    "ask": "is_function", "answer": true,
+    "hints": [
+      "Himpunan kirinya siswa. Berapa nomor absen yang dimiliki tiap siswa?",
+      "Contoh: setiap orang punya tepat satu tanggal lahir → fungsi.",
+      "Setiap siswa punya tepat satu nomor. Nomor yang tidak terpakai tidak masalah."
+    ]
+  },
+  {
+    "id": "M2-STORY-008", "module": "M2", "representation": "story",
+    "literacy": { "process": "reason", "context": "societal" }, "difficulty": 3,
+    "prompt": "Relasi \"nomor HP\" dari himpunan warga ke himpunan nomor telepon. Pak Budi punya 2 nomor HP, Bu Sari punya 1, dan Kakek Umar tidak punya HP. Apakah relasi ini fungsi?",
+    "promptShort": "Pak Budi 2 nomor, Bu Sari 1 nomor, Kakek Umar tidak punya. Fungsi?",
+    "given": {
+      "options": [
+        "Fungsi, karena semua orang dipasangkan dengan nomor.",
+        "Bukan fungsi: Pak Budi punya dua pasangan dan Kakek Umar tidak punya pasangan.",
+        "Fungsi, karena semua nomor HP berbeda."
+      ]
+    },
+    "ask": "choice", "answer": 1,
+    "hints": [
+      "Cek setiap warga: berapa banyak pasangannya?",
+      "Contoh: kalau satu orang punya dua pasangan, itu sudah cukup untuk bukan fungsi.",
+      "Pak Budi punya 2, Kakek Umar punya 0. Fungsi butuh tepat 1."
+    ]
+  }
+]

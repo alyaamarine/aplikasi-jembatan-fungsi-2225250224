@@ -1,0 +1,116 @@
+[
+  {
+    "id": "M5-GRAPH-001", "module": "M5", "representation": "graph_discrete",
+    "literacy": { "process": "employ", "context": "intra_math" }, "difficulty": 1,
+    "prompt": "Grafik di bawah menunjukkan sebuah fungsi. Tentukan domainnya.",
+    "given": { "domain": [1, 2, 3], "codomain": [2, 4, 6], "pairs": [[1, 2], [2, 4], [3, 6]] },
+    "ask": "domain", "answer": [1, 2, 3],
+    "hints": [
+      "Domain dibaca di sumbu mendatar (sumbu-X).",
+      "Contoh: titik (5, 9) → angka 5 masuk domain.",
+      "Tarik garis lurus ke bawah dari tiap titik: kena 1, 2, dan …"
+    ],
+    "misconceptionTargets": ["swapped_pair"]
+  },
+  {
+    "id": "M5-GRAPH-002", "module": "M5", "representation": "graph_discrete",
+    "literacy": { "process": "employ", "context": "intra_math" }, "difficulty": 1,
+    "prompt": "Grafik di bawah menunjukkan fungsi dengan kodomain {1, 2, 3, 4, 5, 6, 7, 8}. Tentukan range-nya.",
+    "given": { "domain": [0, 1, 2, 3], "codomain": [1, 2, 3, 4, 5, 6, 7, 8], "pairs": [[0, 1], [1, 3], [2, 5], [3, 7]] },
+    "ask": "range", "answer": [1, 3, 5, 7],
+    "hints": [
+      "Range dibaca di sumbu tegak (sumbu-Y).",
+      "Contoh: titik (2, 9) → angka 9 masuk range.",
+      "Tarik garis ke kiri dari tiap titik: kena 1, 3, 5, dan …"
+    ],
+    "misconceptionTargets": ["codomain_as_range", "domain_as_range"]
+  },
+  {
+    "id": "M5-GRAPH-003", "module": "M5", "representation": "graph_discrete",
+    "literacy": { "process": "interpret", "context": "intra_math" }, "difficulty": 2,
+    "prompt": "Grafik di bawah menunjukkan fungsi dengan kodomain {1, 2, 3, 4}. Tentukan range-nya.",
+    "given": { "domain": [1, 2, 3], "codomain": [1, 2, 3, 4], "pairs": [[1, 4], [2, 4], [3, 1]] },
+    "ask": "range", "answer": [1, 4],
+    "hints": [
+      "Ada dua titik yang tingginya sama. Angka yang sama cukup ditulis sekali.",
+      "Contoh: titik (1, 5) dan (2, 5) → range cukup {5}.",
+      "Tinggi titik-titiknya 4, 4, dan 1."
+    ],
+    "misconceptionTargets": ["domain_as_range", "codomain_as_range"]
+  },
+  {
+    "id": "M5-GRAPH-004", "module": "M5", "representation": "graph_discrete",
+    "literacy": { "process": "interpret", "context": "intra_math" }, "difficulty": 1,
+    "prompt": "Tabel mana yang sesuai dengan grafik di bawah?",
+    "given": {
+      "pairs": [[1, 2], [2, 4], [3, 6]],
+      "options": ["x: 1, 2, 3 → f(x): 2, 4, 6", "x: 2, 4, 6 → f(x): 1, 2, 3", "x: 1, 2, 3 → f(x): 3, 4, 5"]
+    },
+    "ask": "choice", "answer": 0,
+    "hints": [
+      "Baca setiap titik sebagai (x, y).",
+      "Contoh: titik di 1 ke kanan dan 2 ke atas adalah (1, 2).",
+      "Titik-titiknya (1, 2), (2, 4), (3, 6)."
+    ]
+  },
+  {
+    "id": "M5-LINE-005", "module": "M5", "representation": "graph_continuous",
+    "literacy": { "process": "employ", "context": "intra_math" }, "difficulty": 2,
+    "prompt": "Grafik di bawah berupa garis dari titik (−2, −1) sampai (3, 4). Tentukan domainnya.",
+    "given": {
+      "segment": [-2, -1, 3, 4],
+      "options": ["{x | −2 ≤ x ≤ 3, x ∈ R}", "{x | −1 ≤ x ≤ 4, x ∈ R}", "{−2, 3}"]
+    },
+    "ask": "choice", "answer": 0,
+    "hints": [
+      "Domain garis = rentang di sumbu-X, dari ujung kiri sampai ujung kanan.",
+      "Contoh: garis dari x = 1 sampai x = 6 → domain {x | 1 ≤ x ≤ 6, x ∈ R}.",
+      "Ujung kiri x = −2, ujung kanan x = 3. Semua angka di antaranya ikut."
+    ]
+  },
+  {
+    "id": "M5-LINE-006", "module": "M5", "representation": "graph_continuous",
+    "literacy": { "process": "interpret", "context": "intra_math" }, "difficulty": 3,
+    "prompt": "Grafik di bawah berupa garis dari titik (−1, 5) sampai (2, −1). Tentukan range-nya.",
+    "given": {
+      "segment": [-1, 5, 2, -1],
+      "options": ["{y | −1 ≤ y ≤ 5, y ∈ R}", "{y | −1 ≤ y ≤ 2, y ∈ R}", "{y | 5 ≤ y ≤ −1, y ∈ R}"]
+    },
+    "ask": "choice", "answer": 0,
+    "hints": [
+      "Range garis = rentang di sumbu-Y, dari titik terendah sampai tertinggi.",
+      "Contoh: garis turun dari y = 7 ke y = 2 → range dari 2 sampai 7.",
+      "Titik terendah y = −1, titik tertinggi y = 5. Tulis dari yang kecil."
+    ]
+  },
+  {
+    "id": "M5-STORY-007", "module": "M5", "representation": "story",
+    "literacy": { "process": "formulate", "context": "scientific" }, "difficulty": 2,
+    "prompt": "Rina mencatat tinggi air di bak setiap menit: menit ke-0 tingginya 2 cm, menit ke-1 tingginya 4 cm, menit ke-2 tingginya 6 cm. Jika x = menit dan y = tinggi air, titik mana yang benar untuk menit ke-2?",
+    "promptShort": "x = menit, y = tinggi. Menit ke-2 tingginya 6 cm. Titiknya?",
+    "given": { "options": ["(2, 6)", "(6, 2)", "(2, 2)"] },
+    "ask": "choice", "answer": 0,
+    "hints": [
+      "Titik ditulis (x, y): x dulu, baru y.",
+      "Contoh: menit ke-5 tingginya 9 cm → (5, 9).",
+      "x = 2 (menit), y = 6 (tinggi)."
+    ],
+    "misconceptionTargets": ["swapped_pair"]
+  },
+  {
+    "id": "M5-STORY-008", "module": "M5", "representation": "graph_discrete",
+    "literacy": { "process": "reason", "context": "personal" }, "difficulty": 3,
+    "prompt": "Grafik menunjukkan banyak buku yang dibaca Dimas setiap bulan (x = bulan ke-, y = banyak buku). Dimas berkata: \"Range-nya {1, 2, 3, 4}, karena itu angka di bawah.\" Manakah yang benar?",
+    "given": {
+      "pairs": [[1, 2], [2, 3], [3, 2], [4, 5]],
+      "options": ["Dimas benar.", "Dimas keliru: {1, 2, 3, 4} adalah domain; range-nya {2, 3, 5}.", "Dimas keliru: range-nya {2, 3, 2, 5}."]
+    },
+    "ask": "choice", "answer": 1,
+    "hints": [
+      "Angka di sumbu mendatar itu domain atau range?",
+      "Contoh: range dibaca dari tinggi titik di sumbu-Y.",
+      "Tinggi titiknya 2, 3, 2, 5. Angka yang sama cukup ditulis sekali."
+    ],
+    "misconceptionTargets": ["domain_as_range"]
+  }
+]

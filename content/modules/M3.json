@@ -1,0 +1,44 @@
+{
+  "id": "M3",
+  "title": "Domain, Kodomain, Range",
+  "intro": [
+    {
+      "text": "Ingat diagram panah? Himpunan **kiri** namanya **domain** (daerah asal). Himpunan **kanan** namanya **kodomain** (daerah kawan).",
+      "visual": { "type": "arrow", "domain": [1, 2, 3, 4], "codomain": [1, 3, 5, 7, 9, 11], "pairs": [], "showRange": false }
+    },
+    {
+      "text": "Sekarang ada panah dengan aturan x → 2x + 1. **Range** (daerah hasil) adalah anggota kodomain yang **kena panah**. Lihat: 3, 5, 7, 9 jadi **hijau**. Angka 1 dan 11 tetap **kuning**.",
+      "visual": { "type": "arrow", "domain": [1, 2, 3, 4], "codomain": [1, 3, 5, 7, 9, 11], "pairs": [[1, 3], [2, 5], [3, 7], [4, 9]], "showRange": true }
+    },
+    {
+      "text": "Jadi, range **selalu** ada di dalam kodomain. Tapi kodomain **belum tentu** semuanya range. Angka kuning bukan range!"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Contoh: A = {1, 2, 3}, B = {3, 4, 5, 6, 7}, aturan x → x + 2",
+      "steps": [
+        { "text": "**Domain** = himpunan kiri = {1, 2, 3}.", "visual": { "type": "arrow", "domain": [1, 2, 3], "codomain": [3, 4, 5, 6, 7], "pairs": [], "showRange": false } },
+        { "text": "**Kodomain** = himpunan kanan = {3, 4, 5, 6, 7}.", "visual": { "type": "arrow", "domain": [1, 2, 3], "codomain": [3, 4, 5, 6, 7], "pairs": [], "showRange": false } },
+        { "text": "Gambar panahnya: 1 → 3, 2 → 4, 3 → 5.", "visual": { "type": "arrow", "domain": [1, 2, 3], "codomain": [3, 4, 5, 6, 7], "pairs": [[1, 3], [2, 4], [3, 5]], "showRange": false } },
+        { "text": "**Range** = yang kena panah = {3, 4, 5}. Angka 6 dan 7 tidak kena panah, jadi **bukan** range.", "visual": { "type": "arrow", "domain": [1, 2, 3], "codomain": [3, 4, 5, 6, 7], "pairs": [[1, 3], [2, 4], [3, 5]], "showRange": true } }
+      ]
+    }
+  ],
+  "practice": ["M3-RANGE-001", "M3-RANGE-004", "M3-DOMAIN-005", "M3-RANGE-002", "M3-RANGE-003", "M3-REASON-006"],
+  "reflect": {
+    "check": "Sebelum menulis jawaban range, cek dulu: apakah semua angkamu ada di kodomain dan kena panah?",
+    "explain": {
+      "prompt": "Pada contoh tadi, angka 7 ada di kodomain tapi bukan range, karena …",
+      "options": ["7 terlalu besar.", "Tidak ada panah dari domain yang menuju 7.", "7 ada di himpunan kanan."],
+      "correct": 1,
+      "feedback": "Tepat! Range hanya angka yang kena panah. Coba jelaskan ini ke teman sebangkumu."
+    }
+  },
+  "variation": ["M3-STORY-007", "M3-REASON-008"],
+  "summary": [
+    "**Domain** = himpunan kiri (daerah asal).",
+    "**Kodomain** = himpunan kanan (daerah kawan).",
+    "**Range** = anggota kodomain yang **kena panah** (daerah hasil). Range ⊆ kodomain."
+  ]
+}

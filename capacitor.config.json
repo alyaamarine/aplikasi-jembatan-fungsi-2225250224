@@ -1,0 +1,8 @@
+{
+  "appId": "id.jembatanfungsi.app",
+  "appName": "Jembatan Fungsi",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}

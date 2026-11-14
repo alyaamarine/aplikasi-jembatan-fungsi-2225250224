@@ -1,0 +1,6 @@
+# Alat Python untuk peneliti (bukan bagian dari APK)
+pydantic>=2.7
+pandas>=2.2
+scipy>=1.13
+streamlit>=1.40
+pytest>=8

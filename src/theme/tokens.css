@@ -1,0 +1,61 @@
+/* Token warna — sumber: design.md §2. Jangan memakai hex langsung di komponen.
+ * Warna HIMPUNAN (--set-*) tidak boleh diubah: berdasarkan permintaan siswa (wawancara EL03).
+ * Warna TEMA (latar, kartu, tombol, tab) = soft pink + soft green (keputusan D14).
+ */
+:root {
+  /* --- warna himpunan (tetap) --- */
+  --set-domain: #2563EB;
+  --set-domain-bg: #DBEAFE;
+  --set-codomain: #B45309;      /* teks/garis kodomain (amber gelap agar kontras) */
+  --set-codomain-fill: #FACC15; /* isi kodomain (kuning) */
+  --set-codomain-bg: #FEF9C3;
+  --set-range: #16A34A;
+  --set-range-bg: #DCFCE7;
+  --arrow: #334155;
+
+  /* --- tema soft pink + soft green --- */
+  --bg: #FFF9FB;            /* latar: putih kemerahmudaan */
+  --surface: #FFF1F5;       /* kartu: soft pink */
+  --chrome: #EDF7F0;        /* kepala & bilah tab: soft green */
+  --text: #2B2330;          /* teks utama (kontras 14:1 di atas --surface) */
+  --text-muted: #6B5A66;    /* teks keterangan (kontras 5,9:1) */
+  --border: #F1D2DC;
+  --feedback-ok: #16A34A;
+  --feedback-retry: #C2410C;
+  --accent: #E58FA9;        /* tombol utama: soft pink */
+  --accent-text: #2B2330;   /* teks gelap di atas soft pink (kontras 6,6:1) */
+  --accent-strong: #B24C6E; /* tab aktif & tautan di atas latar terang (kontras ≥ 5:1) */
+  --accent-2: #8CCFA5;      /* aksen kedua: soft green (bilah kemajuan) */
+
+  --radius: 12px;
+  --tap: 48px;
+  --font-scale: 1;
+  --dur: 160ms;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --set-domain: #60A5FA; --set-domain-bg: #1E3A5F;
+    --set-codomain: #FDE047; --set-codomain-fill: #CA8A04; --set-codomain-bg: #3F3A12;
+    --set-range: #4ADE80; --set-range-bg: #14532D;
+    --arrow: #CBD5E1;
+    --bg: #1C181D; --surface: #2A2229; --chrome: #1D2A22; --text: #F7EDF1; --text-muted: #C9B5BF; --border: #463840;
+    --feedback-ok: #4ADE80; --feedback-retry: #FB923C;
+    --accent: #F2A7BC; --accent-text: #1C181D; --accent-strong: #F2A7BC; --accent-2: #7CC79A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --set-domain: #60A5FA; --set-domain-bg: #1E3A5F;
+  --set-codomain: #FDE047; --set-codomain-fill: #CA8A04; --set-codomain-bg: #3F3A12;
+  --set-range: #4ADE80; --set-range-bg: #14532D;
+  --arrow: #CBD5E1;
+  --bg: #1C181D; --surface: #2A2229; --chrome: #1D2A22; --text: #F7EDF1; --text-muted: #C9B5BF; --border: #463840;
+  --feedback-ok: #4ADE80; --feedback-retry: #FB923C;
+  --accent: #F2A7BC; --accent-text: #1C181D; --accent-strong: #F2A7BC; --accent-2: #7CC79A;
+  color-scheme: dark;
+}
+
+:root[data-reduce-motion="true"] { --dur: 0ms; }
+@media (prefers-reduced-motion: reduce) { :root { --dur: 0ms; } }

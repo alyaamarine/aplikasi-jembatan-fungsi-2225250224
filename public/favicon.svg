@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect rx="14.08" fill="#FADCE3"/><g transform="translate(-3.84 -1.19) scale(0.6637)">
+  <!-- air -->
+  <path d="M22 72 Q31 68 40 72 T58 72 T76 72 T86 72" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+  <!-- pulau kiri (domain) & kanan (range) -->
+  <path d="M20 70 Q22 56 34 55 Q46 56 48 70 Z" fill="#BFE6CB" stroke="#5FA77C" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M60 70 Q62 56 74 55 Q86 56 88 70 Z" fill="#BFE6CB" stroke="#5FA77C" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- dek jembatan -->
+  <line x1="36" y1="55" x2="72" y2="55" stroke="#E38FA8" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- penggantung -->
+  <line x1="45" y1="44.5" x2="45" y2="55" stroke="#E38FA8" stroke-width="1.8"/>
+  <line x1="54" y1="41" x2="54" y2="55" stroke="#E38FA8" stroke-width="1.8"/>
+  <line x1="63" y1="44.5" x2="63" y2="55" stroke="#E38FA8" stroke-width="1.8"/>
+  <!-- lengkung jembatan = panah pemetaan -->
+  <path d="M34 54 Q54 26 72.5 50" fill="none" stroke="#5FA77C" stroke-width="4" stroke-linecap="round"/>
+  <path d="M66.6 47.6 L75 53.6 L74.2 43.4 Z" fill="#5FA77C" stroke="#5FA77C" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- titik domain (berongga) & titik range (penuh) -->
+  <circle cx="34" cy="55" r="3.6" fill="#FFFFFF" stroke="#5FA77C" stroke-width="2.2"/>
+  <circle cx="74" cy="55" r="3.6" fill="#5FA77C"/>
+</g></svg>
