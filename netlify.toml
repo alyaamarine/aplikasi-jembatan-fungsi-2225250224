@@ -1,0 +1,18 @@
+# Pengaturan Netlify: dibaca otomatis saat repositori diimpor ke Netlify.
+# Netlify membangun versi web dari cabang main setiap kali ada push.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 membutuhkan Node.js 22 atau lebih baru
+  NODE_VERSION = "22"
+  # Alat Python, Android, dan Playwright tidak dibutuhkan untuk membangun web
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
+
+# File aplikasi bernama-hash boleh disimpan lama di cache browser
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
