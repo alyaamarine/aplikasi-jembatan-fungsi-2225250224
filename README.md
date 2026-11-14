@@ -2,6 +2,12 @@
 
 Aplikasi Android untuk membantu siswa SMP kelas VIII memahami **domain, kodomain, dan range** pada Bab Relasi dan Fungsi. Aplikasi dirancang dengan prinsip **Cognitive Load Theory** dan bertujuan meningkatkan **Literasi Matematika**.
 
+## 🌐 Coba Langsung di Browser
+
+**[https://alyaamarine.github.io/aplikasi-jembatan-fungsi-2225250224/](https://alyaamarine.github.io/aplikasi-jembatan-fungsi-2225250224/)**
+
+Bisa dibuka di Chrome/browser apa pun (HP maupun laptop), tanpa memasang apa pun. Di halaman itu juga ada tombol **Unduh APK**.
+
 ## ⬇️ Unduh Aplikasi
 
 **[Unduh APK Jembatan Fungsi (versi terbaru)](https://github.com/alyaamarine/aplikasi-jembatan-fungsi-2225250224/releases/latest/download/JembatanFungsi-v0.3.3-rilis.apk)** · ±3,5 MB · Android 7 ke atas
