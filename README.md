@@ -4,7 +4,7 @@ Aplikasi Android untuk membantu siswa SMP kelas VIII memahami **domain, kodomain
 
 ## 🌐 Coba Langsung di Browser
 
-**[https://alyaamarine.github.io/aplikasi-jembatan-fungsi-2225250224/](https://alyaamarine.github.io/aplikasi-jembatan-fungsi-2225250224/)**
+**[https://jembatan-fungsi.netlify.app](https://jembatan-fungsi.netlify.app)**
 
 Bisa dibuka di Chrome/browser apa pun (HP maupun laptop), tanpa memasang apa pun. Di halaman itu juga ada tombol **Unduh APK**.
 
