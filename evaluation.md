@@ -39,7 +39,7 @@ Uji lapangan: pre-test → 3 pertemuan → post-test (RQ2, RQ3, RQ4)
 | Tes literasi matematika (pre & post paralel, 4 butir uraian, skor maks. 24) | RQ3 | [instrumen/Kisi-Kisi Soal Mathematical Literacy - Relasi dan Fungsi.docx](instrumen/) ✅ draf |
 | Skala beban kognitif Paas (1 butir, 1–9), di akhir tiap modul dalam aplikasi | RQ4 | [content.md §9](content.md) 🔍 |
 | Angket kepraktisan siswa (17 butir, skala 1–4) | RQ2 | [instrumen/Angket Kepraktisan Siswa - Jembatan Fungsi.docx](instrumen/) ✅ draf |
-| Angket kepraktisan guru (±10 butir) | RQ2 | ⬜ belum dibuat |
+| Angket kepraktisan guru (14 butir, skala 1–4) | RQ2 | [instrumen/Angket Kepraktisan Guru - Jembatan Fungsi.docx](instrumen/) ✅ draf |
 | Lembar validasi ahli materi (22 butir, skala 1–4) | RQ1 | [instrumen/Lembar Validasi Ahli Materi - Jembatan Fungsi.docx](instrumen/) ✅ draf |
 | Lembar validasi ahli media (22 butir, skala 1–4) | RQ1 | [instrumen/Lembar Validasi Ahli Media - Jembatan Fungsi.docx](instrumen/) ✅ draf |
 | Log aplikasi (ekspor CSV) | RQ3, RQ4 pendukung | [api.md §4](api.md) |

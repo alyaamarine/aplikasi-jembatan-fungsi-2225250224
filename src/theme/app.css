@@ -106,3 +106,7 @@ table.linked.plain th { color: var(--text); }
 .scale-btn { min-height: var(--tap); border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1rem; padding: 0; }
 .scale-btn[aria-checked="true"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
 .scale-labels { display: flex; justify-content: space-between; margin-top: 4px; text-align: center; }
+
+/* Kotak centang & penggeser memakai warna tema (biru dicadangkan untuk domain) */
+input[type="checkbox"], input[type="range"] { accent-color: var(--accent-strong); width: 20px; height: 20px; }
+input[type="range"] { width: 100%; }

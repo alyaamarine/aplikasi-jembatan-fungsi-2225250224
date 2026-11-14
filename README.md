@@ -37,7 +37,8 @@ Daftar lengkap: [prd.md §7](prd.md).
 | [privacy.md](privacy.md) | Kebijakan data & contoh surat persetujuan orang tua |
 | [panduan-guru.md](panduan-guru.md) | Panduan pemakaian di kelas (PIN, 3 pertemuan, ekspor data) |
 | [CHANGELOG.md](CHANGELOG.md) | Catatan perubahan tiap versi APK |
-| [instrumen/](instrumen/) | Kisi-kisi tes literasi matematika (pre & post) |
+| [instrumen/](instrumen/) | Tes literasi (pre & post), lembar validasi ahli materi & media, angket kepraktisan siswa & guru (.docx) |
+| [dokumen/](dokumen/) | Panduan guru, panduan instalasi, persetujuan orang tua, draf surat izin penelitian (.docx/.pdf) |
 
 ## Stack
 

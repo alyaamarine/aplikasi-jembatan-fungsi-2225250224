@@ -13,6 +13,20 @@ Aturan Android: naikkan `versionCode` (bilangan bulat) setiap rilis, dan samakan
 - Spesifikasi materi (content.md), rencana evaluasi (evaluation.md), kebijakan data (privacy.md), panduan guru
 - Instrumen tes literasi matematika pre-test & post-test paralel (`instrumen/`)
 
+## [0.3.3] - 2026-11-14 — APK RILIS pertama (bertanda tangan)
+
+### Ditambahkan
+- APK rilis bertanda tangan (`npm run apk:release`); keystore disimpan di luar proyek (`~/JembatanFungsi-Keystore`)
+- Repositori git; tes penjaga encoding (mojibake & BOM) di semua file sumber
+- Dokumen pendukung: angket kepraktisan guru, lembar penjelasan & persetujuan orang tua, draf surat izin penelitian, panduan guru, panduan instalasi (folder `dokumen/`)
+
+### Diperbaiki
+- Teks rusak di layar Saya sejak 0.3.0 ("P1 Â· M1", "4â€“6 angka") akibat file tersimpan dengan encoding salah
+- Kotak centang & penggeser memakai warna tema (sebelumnya biru bawaan, mirip warna domain)
+
+### Catatan pemasangan
+- APK rilis ditandatangani dengan kunci berbeda dari APK debug. HP yang pernah memasang versi debug harus **meng-uninstall** versi debug dulu.
+
 ## [0.3.2] - 2026-11-14 — build pengembangan
 
 ### Diubah

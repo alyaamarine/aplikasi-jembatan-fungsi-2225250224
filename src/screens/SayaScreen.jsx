@@ -3,7 +3,7 @@ import modules from '../../content/modules.json';
 import { useSettings, hashPin, detectTier } from '../store/settings.js';
 import { exportCsv, clearAll } from '../telemetry/index.js';
 
-const VERSION = '0.3.2';
+const VERSION = '0.3.3';
 
 function TeacherMode() {
   const s = useSettings();

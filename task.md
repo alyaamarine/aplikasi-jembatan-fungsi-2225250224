@@ -8,7 +8,7 @@
 - [x] Wawancara mendalam S01 + observasi tugas pemicu S01 & S02
 - [x] Peta sumber beban kognitif (IL/EL/GL)
 - [x] Matriks temuan → fitur
-- [ ] Anonimkan transkrip (nama → kode) sebelum masuk repositori
+- [x] Pastikan tidak ada nama informan di repositori (dicek sebelum commit pertama)
 - [ ] (Disarankan) Wawancara tambahan S02/S03 untuk melihat variasi temuan
 
 ## B. Design
@@ -19,7 +19,7 @@
 - [x] Susun peta modul M1–M6 beserta tujuan pembelajaran per modul (draf di content.md)
 - [x] Kisi-kisi tes literasi matematika pre & post (instrumen/)
 - [x] Rencana evaluasi, kebijakan privasi, panduan guru (draf)
-- [x] Lembar validasi ahli materi & media, angket kepraktisan siswa (instrumen/) — angket guru belum
+- [x] Lembar validasi ahli materi & media, angket kepraktisan siswa & guru (instrumen/)
 - [x] Tulis bank soal awal: 8 butir per modul M1–M6 (48) + D0 & W0 (12) — menunggu validasi ahli
 - [ ] Glosarium notasi 16 simbol sudah ditulis → tinggal validasi ahli materi
 - [ ] Wireframe low-fi semua layar (bisa di Figma atau kertas)
@@ -72,8 +72,8 @@
 ### Sprint 5 — Pemolesan
 - [ ] Audit aksesibilitas (TalkBack, huruf 200%, kontras)
 - [ ] Uji performa di HP kelas bawah ⏳ (target fps & waktu buka)
-- [ ] Ikon, splash screen, nama final
-- [ ] Build rilis bertanda tangan (APK/AAB)
+- [x] Ikon, splash screen, nama final (soft pink + soft green, D14)
+- [x] Build rilis bertanda tangan (APK v0.3.3; keystore di ~/JembatanFungsi-Keystore — WAJIB dicadangkan)
 
 ## D. Implement
 
@@ -85,8 +85,9 @@
   - Pertemuan 3: M5 Membaca Grafik · M6 Fungsi di Sekitar Kita
   - Pre-test sebelum P1, post-test setelah P3 (jadwal ⏳)
 - [x] Layar skala beban kognitif di akhir tiap modul (D12)
-- [ ] Panduan guru singkat (PDF 2–4 halaman), termasuk cara memakai PIN Mode Kelas
-- [ ] Panduan instalasi APK bergambar untuk siswa/orang tua (izin "sumber tidak dikenal")
+- [x] Panduan guru bergambar (dokumen/, 4 halaman), termasuk PIN Mode Kelas
+- [x] Panduan instalasi APK untuk siswa/orang tua (dokumen/, 2 halaman)
+- [x] Lembar penjelasan & surat persetujuan orang tua; draf surat izin penelitian (dokumen/)
 
 ## E. Evaluate
 
