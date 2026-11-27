@@ -103,7 +103,9 @@ export default async (req) => {
     return json(200, { reply: finalizeReply(parsed, r), model }, h);
   } catch (e) {
     const status = e.status === 429 ? 429 : 502;
-    return json(status, { error: status === 429 ? 'Kuota AI gratis sedang penuh. Coba lagi sebentar.' : 'Tutor AI sedang tidak dapat dihubungi.' }, h);
+    const detail = String(e.message || '').replace(/key=[^&\s]+/gi, 'key=***').slice(0, 200);
+    console.error('tutor gagal:', e.status, detail);
+    return json(status, { error: status === 429 ? 'Kuota AI gratis sedang penuh. Coba lagi sebentar.' : 'Tutor AI sedang tidak dapat dihubungi.', detail }, h);
   }
 };
 
