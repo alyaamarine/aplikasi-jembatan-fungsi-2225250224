@@ -24,7 +24,7 @@ Cara memasang: buka berkas APK di HP → izinkan *"Instal dari sumber ini"* bila
 | Mata kuliah | Algoritma dan Pemrograman |
 | Bahasa | JavaScript (aplikasi) & Python (alat peneliti) |
 
-> Status: **tahap Develop (ADDIE), versi 0.3.3 — konten lengkap**. Keenam modul M1–M6 (48 butir), Cek Kesiapan + Pemanasan Bilangan Negatif, Lab dengan 4 scene 3D, Kamus Notasi, Mode Guru, dan ekspor CSV sudah berjalan. Konten **belum divalidasi ahli** dan **belum diuji di HP siswa**.
+> Status: **tahap Develop (ADDIE), versi 0.4.0 — konten lengkap**. Keenam modul M1–M6 (48 butir), Cek Kesiapan + Pemanasan Bilangan Negatif, Tutor AI berbasis RMT (4 soal literasi), Lab dengan 4 scene 3D, Kamus Notasi, Mode Guru, dan ekspor CSV sudah berjalan. Konten **belum divalidasi ahli** dan **belum diuji di HP siswa**.
 
 ## Kenapa aplikasi ini?
 

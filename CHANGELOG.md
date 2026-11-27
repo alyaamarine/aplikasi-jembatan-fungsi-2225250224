@@ -23,6 +23,7 @@ Aturan Android: naikkan `versionCode` (bilangan bulat) setiap rilis, dan samakan
 
 ### Diubah
 - Privasi: izin internet kini dipakai khusus untuk Tutor AI (privacy.md §9, D15)
+- Dokumen & instrumen direvisi untuk Tutor AI: surat persetujuan orang tua (penjelasan pengiriman data + pilihan izin Tutor AI), draf surat izin, panduan guru (bagian Tutor), panduan instalasi, angket kepraktisan siswa (18 butir) & guru (15 butir), lembar validasi ahli materi (27 butir, aspek Tutor AI berbasis RMT) & media (24 butir)
 
 ## [0.3.3] - 2026-11-14 — APK RILIS pertama (bertanda tangan)
 

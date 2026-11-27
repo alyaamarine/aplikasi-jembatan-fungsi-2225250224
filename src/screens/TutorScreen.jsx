@@ -95,7 +95,7 @@ function Chat({ source, onExit }) {
     const lv = Math.min(3, help + 1);
     setHelp(lv);
     if (offline && problem) { apply({ ...localHint(problem, meta.langkah, lv), offline: true }, msgs); return; }
-    send([...msgs, { role: 'user', text: `(Saya butuh petunjuk tingkat ${lv}.)` }], { helpLevel: lv });
+    send([...msgs, { role: 'user', text: `💡 Saya butuh petunjuk (tingkat ${lv}).` }], { helpLevel: lv });
   };
 
   const sendSignal = (sig, label) => send([...msgs, { role: 'user', text: label.replace(/^\S+\s/, '') }], { signal: sig });

@@ -177,7 +177,7 @@ Beranda
  └─ Pengaturan (ukuran huruf, kurangi gerak, 3D on/off, tema, ekspor data)
 ```
 
-- Navigasi bawah 4 tab: **Belajar · Lab · Kamus · Saya**.
+- Navigasi bawah 5 tab: **Belajar · Tutor · Lab · Kamus · Saya**. Tab Tutor: chatbot RMT (gelembung tutor kiri, siswa kanan; penanda langkah, chip fungsi kognitif 🧠 dan alat 🛠️).
 - Tombol kembali Android selalu mundur satu langkah, tidak keluar modul tanpa konfirmasi.
 - Orientasi: potret untuk modul; lanskap diizinkan hanya di Lab dan layar grafik (D7).
 - Mode Kelas (D5): ikon gembok pada modul yang belum dibuka guru. Membuka modul memakai PIN guru 4–6 digit di Pengaturan → "Mode Guru".

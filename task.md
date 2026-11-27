@@ -33,7 +33,7 @@
 - [x] Inisialisasi Vite + React (JavaScript), Vitest
 - [x] Tambah Capacitor + platform Android; build APK debug (uji di HP nyata: belum)
 - [x] `theme/tokens.css` dari [design.md §2](design.md) (light/dark)
-- [x] Navigasi bawah 4 tab
+- [x] Navigasi bawah 5 tab (Belajar, Tutor, Lab, Kamus, Saya)
 - [x] Dexie: skema tabel [api.md §4.2](api.md)
 
 ### Sprint 1 — Mesin inti (tanpa UI)
@@ -73,7 +73,14 @@
 - [ ] Audit aksesibilitas (TalkBack, huruf 200%, kontras)
 - [ ] Uji performa di HP kelas bawah ⏳ (target fps & waktu buka)
 - [x] Ikon, splash screen, nama final (soft pink + soft green, D14)
-- [x] Build rilis bertanda tangan (APK v0.3.3; keystore di ~/JembatanFungsi-Keystore — WAJIB dicadangkan)
+- [x] Build rilis bertanda tangan (APK v0.4.0; keystore di ~/JembatanFungsi-Keystore — WAJIB dicadangkan)
+
+### Sprint 6 — Tutor AI (D15)
+- [x] Chatbot "Kak Jembatan": 4 soal literasi (satu per indikator) + soal sendiri, rencana bimbingan RMT 5 langkah/3 fase
+- [x] Pengelolaan beban kognitif (satu langkah per pesan, sinyal Paham/Bingung/Terlalu banyak, bantuan 3 tingkat, penjaga jawaban akhir)
+- [x] Proksi Gemini di Netlify Function; mode terpandu tanpa internet; tes unit & e2e
+- [ ] Kunci Gemini valid di Netlify (`GEMINI_API_KEY`) & uji percakapan nyata ⏳
+- [x] Revisi surat persetujuan, surat izin, panduan, angket, dan lembar validasi untuk fitur Tutor
 
 ## D. Implement
 

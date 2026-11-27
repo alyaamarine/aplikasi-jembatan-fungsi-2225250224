@@ -58,5 +58,20 @@ await go('saya');
 await page.locator('h2', { hasText: 'Pengaturan' }).scrollIntoViewIfNeeded();
 await shot('09-pengaturan');
 
+// 8. Tutor AI: daftar soal & contoh percakapan (balasan AI ditiru agar tangkapan layar stabil)
+await page.route('**/api/tutor', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ reply: {
+  pesan: 'Halo! Hari ini kita akan memeriksa usulan jadwal piket. Sebelum memilih, apa sebenarnya yang ditanyakan soal ini? Himpunan mana yang menjadi domain?',
+  langkah: 1, fase: 1, fungsi_kognitif: 'Mendefinisikan masalah', alat: 'Bahasa matematika', status: 'bertanya' } }) }));
+await go('tutor');
+const ok = page.getByRole('button', { name: 'Saya mengerti' });
+if (await ok.isVisible()) await ok.click();
+await page.waitForTimeout(300);
+await shot('10-tutor-daftar');
+await page.getByRole('button', { name: 'Mulai →' }).first().click();
+await page.getByText('Mendefinisikan masalah').first().waitFor();
+await page.getByRole('button', { name: 'Sembunyikan' }).click();
+await page.waitForTimeout(400);
+await shot('11-tutor-percakapan');
+
 await browser.close();
 console.log(`Tangkapan layar disimpan di ${OUT}`);

@@ -181,6 +181,7 @@ interface Item {
 | `arrow_create` / `arrow_delete` | `{ from, to }` |
 | `scene3d_open` / `scene3d_step` | `{ scene }` |
 | `load_rating` | `{ module, value }` (skala beban kognitif singkat) |
+| `tutor_turn` | `{ problem, step, status, help, offline }` (tanpa teks percakapan) |
 
 ### 4.4 Ekspor CSV (F14)
 
@@ -190,7 +191,23 @@ function exportCsv(table: "attempts" | "events" | "progress", filter?: { classCo
 
 Kolom pertama selalu `studentCode`. Tidak ada kolom nama.
 
-## 5. REST opsional — DIBEKUKAN (keputusan D3: offline + CSV)
+## 5. Tutor AI — `POST /api/tutor` (D15, aktif)
+
+Fungsi Netlify `netlify/functions/tutor.mjs` → Google Gemini. Kunci hanya di variabel lingkungan Netlify `GEMINI_API_KEY` (opsional `GEMINI_MODEL`).
+
+```ts
+// Permintaan (tanpa kode siswa)
+{ problemId?: "T1"|"T2"|"T3"|"T4", customProblem?: string /*≤1500*/, messages: { role: "user"|"tutor", text: string /*≤800*/ }[] /*≤24*/,
+  step: number, helpLevel: 0|1|2|3, signal?: "paham"|"bingung"|"terlalu_banyak" }
+// Jawaban 200
+{ reply: { pesan: string, langkah: number, fase: 1|2|3, fungsi_kognitif: string, alat: string,
+           status: "bertanya"|"memberi_petunjuk"|"mengonfirmasi"|"selesai", guarded: boolean }, model: string }
+// Galat: 400 (permintaan), 429 (batas/kuota), 502 (AI gagal, + `detail`), 503 (kunci belum diisi). GET → { ok, configured }.
+```
+
+Prompt sistem RMT + Cognitive Load disusun di server (`src/tutor/prompt.js`); `finalizeReply` mengganti balasan yang membocorkan `jawabanAkhir` sebelum bantuan tingkat 3. Bila gagal, klien memakai mode terpandu (`src/tutor/fallback.js`).
+
+## 6. REST opsional — DIBEKUKAN (keputusan D3: offline + CSV)
 
 Disimpan sebagai rujukan bila suatu saat dibutuhkan. **Jangan diimplementasikan.**
 
