@@ -6,7 +6,7 @@
 
 1. **Seminimal mungkin:** hanya data yang dibutuhkan untuk belajar dan penelitian.
 2. **Tanpa identitas langsung:** tidak ada nama, NISN, nomor HP, foto, lokasi, atau akun.
-3. **Tetap di HP:** data tidak dikirim ke internet. Aplikasi tidak memerlukan izin internet untuk fitur belajar.
+3. **Tetap di HP:** data belajar dan telemetri tidak dikirim ke internet. Satu-satunya pengecualian adalah **Tutor AI** (§9): teks percakapan dikirim tanpa identitas, dan semua fitur lain tetap berjalan tanpa internet.
 4. **Dengan persetujuan:** data penelitian hanya dikumpulkan dari siswa yang orang tuanya menyetujui.
 
 ## 2. Data yang disimpan (di HP siswa)
@@ -45,7 +45,7 @@
 
 | Izin | Dipakai? | Alasan |
 |---|---|---|
-| INTERNET | Tidak untuk fitur. Capacitor mungkin menyertakannya secara default, dan sebaiknya dihapus di rilis 🔍 | — |
+| INTERNET | **Ya, hanya untuk Tutor AI** (D15). Fitur lain tetap luring | Tutor AI |
 | Penyimpanan | Hanya saat ekspor CSV (lewat Share sheet, tanpa izin luas) | Ekspor data |
 | Kamera, mikrofon, lokasi, kontak | **Tidak** | — |
 
@@ -73,4 +73,14 @@ Siswa juga diminta memberi persetujuan lisan atau tertulis setelah tujuan peneli
 
 - Data contoh, tes, dan screenshot hanya memakai kode fiktif (mis. `S-TEST-001`).
 - Dilarang menambahkan SDK analitik, iklan, crash reporter online, atau font/aset yang dimuat dari internet saat runtime.
+- Pengecualian tunggal: panggilan Tutor AI ke `/api/tutor` (§9). Jangan menambahkan data siswa ke permintaan itu.
 - Setiap perubahan pada data yang disimpan wajib memperbarui §2 dokumen ini.
+
+## 9. Tutor AI (D15, sejak v0.4.0)
+
+- **Yang dikirim:** nomor soal (atau teks soal yang ditempel siswa), teks percakapan dengan tutor (maksimal 24 pesan terakhir), langkah, tingkat bantuan, dan sinyal "paham/bingung/terlalu banyak". **Tidak dikirim:** kode siswa, kode kelas, PIN, jawaban modul, atau telemetri.
+- **Jalur:** aplikasi → fungsi server Netlify milik peneliti (`/api/tutor`) → Google Gemini API. Kunci API hanya tersimpan di variabel lingkungan Netlify (`GEMINI_API_KEY`), tidak pernah ada di APK, web, atau GitHub. Server tidak menyimpan percakapan.
+- **Catatan tingkat gratis:** Google dapat memakai data dari API tingkat gratis untuk peningkatan layanannya. Karena itu siswa diingatkan (layar pembuka Tutor) agar **tidak menulis nama, nomor HP, atau data pribadi**.
+- **Di HP:** hanya event `tutor_turn` (nomor soal, langkah, status, tingkat bantuan, mode luring/AI). Teks percakapan tidak disimpan.
+- **Tanpa internet:** Tutor berjalan dalam mode terpandu lokal (rencana RMT yang sama, tanpa AI).
+- Surat persetujuan orang tua perlu menyebut fitur ini sebelum dipakai dalam penelitian.

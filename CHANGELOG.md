@@ -13,6 +13,17 @@ Aturan Android: naikkan `versionCode` (bilangan bulat) setiap rilis, dan samakan
 - Spesifikasi materi (content.md), rencana evaluasi (evaluation.md), kebijakan data (privacy.md), panduan guru
 - Instrumen tes literasi matematika pre-test & post-test paralel (`instrumen/`)
 
+## [0.4.0] - 2026-11-27 — Tutor AI berbasis RMT
+
+### Ditambahkan
+- Tab **Tutor**: chatbot "Kak Jembatan" yang membimbing soal Mathematical Literacy (4 soal, satu per indikator, ditambah soal buatan siswa) mengikuti tahapan Rigorous Mathematical Thinking: Fase I pengembangan kognitif, Fase II konten sebagai proses (alat psikologis: tabel, diagram panah, garis bilangan, persamaan), Fase III konstruksi konsep (bukti logis, kewajaran, refleksi)
+- Pengelolaan beban kognitif: satu langkah per pesan, pesan singkat, tombol "Paham / Bingung / Terlalu banyak", bantuan 3 tingkat, penjaga agar jawaban akhir tidak dibocorkan
+- Fungsi server Netlify `/api/tutor` (Google Gemini, kunci API di server) dan mode terpandu tanpa internet
+- APK di halaman Releases juga tersedia dengan nama tetap `JembatanFungsi.apk` (tautan unduh tidak berubah antar versi)
+
+### Diubah
+- Privasi: izin internet kini dipakai khusus untuk Tutor AI (privacy.md §9, D15)
+
 ## [0.3.3] - 2026-11-14 — APK RILIS pertama (bertanda tangan)
 
 ### Ditambahkan

@@ -192,6 +192,7 @@ Urutan representasi mengikuti temuan K03: **diagram panah → pasangan berurutan
 | D11 | 2026-11-13 | Instrumen Evaluate | Tes literasi (pre/post, n-gain), skala beban kognitif, angket kepraktisan siswa & guru, validasi ahli (Aiken's V) | §10 dikonfirmasi |
 | D12 | 2026-11-13 | Skala beban di aplikasi | **Ya, di akhir tiap modul** | Layar `LoadRating` (event `load_rating`). Usulan default: skala Paas 9 poin (1 butir) agar singkat; jenis skala final ⏳ |
 | D13 | 2026-11-13 | Bahasa pemrograman (syarat mata kuliah) | **JavaScript** (React + Vite + Capacitor + three.js) untuk aplikasi; **Python** (Pydantic, Streamlit, pandas, SciPy) untuk validator konten & dasbor analisis peneliti | TypeScript diganti JavaScript + JSDoc; aplikasi tetap offline karena Python berjalan di laptop peneliti |
+| D15 | 2026-11-27 | Tutor AI (chatbot) | **Ya**: chatbot "Kak Jembatan" membimbing soal Mathematical Literacy dengan tahapan **RMT** (3 fase, fungsi kognitif, alat psikologis, mediasi MLE) dan pengelolaan **beban kognitif** (IL/EL/GL); bantuan 3 tingkat, tanpa jawaban akhir | Google Gemini (tingkat gratis) lewat fungsi Netlify; kunci di server; mode terpandu tanpa internet; privacy.md §9 |
 | D14 | 2026-11-14 | Warna logo & tema | Logo dan tema aplikasi **soft pink + soft green** (bukan biru). Warna himpunan domain biru / kodomain kuning / range hijau **tetap**, karena permintaan siswa (EL03) | design.md §2.2 diperbarui; kontras WCAG AA diverifikasi |
 
 ## 13. Risiko

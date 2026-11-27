@@ -5,16 +5,19 @@ import BelajarScreen from './screens/BelajarScreen.jsx';
 import LabScreen from './screens/LabScreen.jsx';
 import KamusScreen from './screens/KamusScreen.jsx';
 import SayaScreen from './screens/SayaScreen.jsx';
+import TutorScreen from './screens/TutorScreen.jsx';
 import ModulePlayer from './screens/ModulePlayer.jsx';
 
 const TABS = [
   ['belajar', 'Belajar', '📘'],
+  ['tutor', 'Tutor', '🤖'],
   ['lab', 'Lab', '🧪'],
   ['kamus', 'Kamus', '💬'],
   ['saya', 'Saya', '👤'],
 ];
 const SUB = {
   belajar: 'Domain, kodomain, dan range, pelan-pelan.',
+  tutor: 'Kak Jembatan membimbingmu berpikir, langkah demi langkah.',
   lab: 'Coba sendiri: buat panah, ubah rumus, jalankan mesin.',
   kamus: 'Simbol matematika dalam bahasa sehari-hari.',
   saya: 'Kode siswa, pengaturan, dan Mode Guru.',
@@ -66,6 +69,7 @@ export default function App() {
       </header>
       <main className="app-main">
         {tab === 'belajar' && <BelajarScreen goLab={(t) => { setLabTab(t); setTab('lab'); }} startModule={setActiveModule} />}
+        {tab === 'tutor' && <TutorScreen />}
         {tab === 'lab' && <LabScreen tab={labTab} setTab={setLabTab} />}
         {tab === 'kamus' && <KamusScreen />}
         {tab === 'saya' && <SayaScreen />}

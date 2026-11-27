@@ -5,7 +5,7 @@ import { getAllProgress } from '../telemetry/index.js';
 import { needsWarmup, needsNotationSupport } from '../core/adaptive/index.js';
 import { Capacitor } from '@capacitor/core';
 
-const APK_URL = 'https://github.com/alyaamarine/aplikasi-jembatan-fungsi-2225250224/releases/latest/download/JembatanFungsi-v0.3.3-rilis.apk';
+const APK_URL = 'https://github.com/alyaamarine/aplikasi-jembatan-fungsi-2225250224/releases/latest/download/JembatanFungsi.apk';
 
 /** Hanya tampil di versi web (browser): tautan unduh APK Android. */
 function DownloadApkCard() {

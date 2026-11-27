@@ -58,7 +58,7 @@ npm run validate     # validator konten Python
 ## 6. Privasi & etika riset
 
 - **Jangan pernah** menulis nama siswa asli di kode, konten, tes, komentar, atau data contoh. Pakai kode (S01, `S-8G-014`).
-- Jangan menambah SDK analitik, iklan, atau layanan jaringan pihak ketiga.
+- Jangan menambah SDK analitik, iklan, atau layanan jaringan pihak ketiga. Pengecualian tunggal: Tutor AI lewat `/api/tutor` (D15, privacy.md §9), tanpa data identitas siswa.
 - Telemetri hanya ke penyimpanan lokal (Dexie) dan ekspor CSV, kecuali fitur sinkronisasi sudah disetujui di prd.md.
 
 ## 7. Definition of Done

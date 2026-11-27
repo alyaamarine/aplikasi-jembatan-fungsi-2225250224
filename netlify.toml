@@ -5,6 +5,11 @@
   command = "npm run build"
   publish = "dist"
 
+[functions]
+  # Tutor AI: proksi ke Google Gemini. Kunci di Netlify → Environment variables → GEMINI_API_KEY
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 [build.environment]
   # Vite 8 membutuhkan Node.js 22 atau lebih baru
   NODE_VERSION = "22"

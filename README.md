@@ -8,9 +8,13 @@ Aplikasi Android untuk membantu siswa SMP kelas VIII memahami **domain, kodomain
 
 Bisa dibuka di Chrome/browser apa pun (HP maupun laptop), tanpa memasang apa pun. Di halaman itu juga ada tombol **Unduh APK**.
 
+## 🤖 Tutor AI "Kak Jembatan"
+
+Tab **Tutor** berisi chatbot yang membimbing siswa menyelesaikan soal Mathematical Literacy **langkah demi langkah** mengikuti tahapan *Rigorous Mathematical Thinking* (Kinard & Kozulin, 2008) dan prinsip *Cognitive Load Theory*. Tutor tidak langsung memberi jawaban: ia memberi pertanyaan pemandu, menamai fungsi kognitif yang dipakai siswa, meminta bukti logis, dan memberi bantuan 3 tingkat. AI-nya Google Gemini (tingkat gratis) lewat fungsi server Netlify (`netlify/functions/tutor.mjs`), sehingga kunci API tidak pernah ada di APK. Tanpa internet, tutor tetap jalan dalam mode terpandu.
+
 ## ⬇️ Unduh Aplikasi
 
-**[Unduh APK Jembatan Fungsi (versi terbaru)](https://github.com/alyaamarine/aplikasi-jembatan-fungsi-2225250224/releases/latest/download/JembatanFungsi-v0.3.3-rilis.apk)** · ±3,5 MB · Android 7 ke atas
+**[Unduh APK Jembatan Fungsi (versi terbaru)](https://github.com/alyaamarine/aplikasi-jembatan-fungsi-2225250224/releases/latest/download/JembatanFungsi.apk)** · ±3,5 MB · Android 7 ke atas
 
 Cara memasang: buka berkas APK di HP → izinkan *"Instal dari sumber ini"* bila diminta → **Instal**. Panduan bergambar: [Panduan Instalasi (PDF)](https://github.com/alyaamarine/aplikasi-jembatan-fungsi-2225250224/releases/latest/download/Panduan.Instalasi.pdf). Semua versi ada di halaman [Releases](https://github.com/alyaamarine/aplikasi-jembatan-fungsi-2225250224/releases).
 

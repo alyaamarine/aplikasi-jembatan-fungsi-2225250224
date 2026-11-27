@@ -43,6 +43,7 @@ export const useSettings = create(
       theme: 'system',
       teacherPinHash: '',
       unlockedModules: [],
+      tutorNoticeSeen: false,
       set: (patch) => set(patch),
     }),
     { name: 'jf-settings', storage: createJSONStorage(() => safeStorage) },
