@@ -64,14 +64,16 @@ async function withTimeout(ms, fn) {
 export async function callGemini({ system, turns, schema, apiKey, fetchImpl = fetch }) {
   let lastErr;
   for (const model of GEMINI_MODELS()) {
-    const res = await withTimeout(5000, (signal) => fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    // Model 2.5 "berpikir" dulu sehingga lambat (>5 detik); untuk jawaban pendek, mode berpikir dimatikan.
+    const thinking = /2\.5/.test(model) ? { thinkingConfig: { thinkingBudget: 0 } } : {};
+    const res = await withTimeout(6500, (signal) => fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
       signal,
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: system }] },
         contents: turns.map((t) => ({ role: t.role, parts: [{ text: t.text }] })),
-        generationConfig: { temperature: 0.4, maxOutputTokens: 2048, responseMimeType: 'application/json', responseSchema: schema },
+        generationConfig: { temperature: 0.4, maxOutputTokens: 2048, responseMimeType: 'application/json', responseSchema: schema, ...thinking },
       }),
     }));
     if (res.status === 404) { lastErr = new Error(`model ${model} tidak tersedia`); continue; }
