@@ -121,6 +121,13 @@ export const callGroq = (args, apiKey, model = process.env.GROQ_MODEL || 'llama-
 export const callPollinations = (args, token = process.env.POLLINATIONS_TOKEN) =>
   callOpenAICompatible({ ...args, url: POLLINATIONS_URL, model: 'openai', apiKey: token, name: 'pollinations', extra: { referrer: 'jembatan-fungsi' } });
 
+/** Hapus apa pun yang mirip kunci API dari teks galat. */
+export const redact = (s) => String(s || '')
+  .replace(/key=[^&\s]+/gi, 'key=***')
+  .replace(/AIza[0-9A-Za-z_-]{10,}/g, 'AIza***')
+  .replace(/gsk_[0-9A-Za-z]{10,}/g, 'gsk_***')
+  .slice(0, 300);
+
 /** Urutan penyedia gratis: Gemini → Groq → Pollinations. */
 export async function callAI(args, env = process.env) {
   const errors = [];
@@ -130,7 +137,7 @@ export async function callAI(args, env = process.env) {
   if (env.GROQ_API_KEY) {
     try { return await callGroq(args, env.GROQ_API_KEY); } catch (e) { errors.push(`groq: ${e.message}`); }
   }
-  try { return await callPollinations(args, env.POLLINATIONS_TOKEN); } catch (e) { errors.push(`pollinations: ${e.message}`); }
+  try { return { ...(await callPollinations(args, env.POLLINATIONS_TOKEN)), skipped: errors }; } catch (e) { errors.push(`pollinations: ${e.message}`); }
   const err = new Error(errors.join(' | '));
   err.status = errors.some((x) => /429|quota|rate|limit/i.test(x)) ? 429 : 502;
   throw err;
@@ -160,10 +167,16 @@ export default async (req) => {
   if (turns.at(-1).role === 'model') turns.push({ role: 'user', text: '(lanjutkan)' });
 
   try {
-    const { parsed, provider } = await callAI({ system, turns, schema: qna ? QNA_SCHEMA : RESPONSE_SCHEMA });
-    return json(200, { reply: qna ? finalizeQna(parsed, r) : finalizeReply(parsed, r), provider }, h);
+    const { parsed, provider, skipped } = await callAI({ system, turns, schema: qna ? QNA_SCHEMA : RESPONSE_SCHEMA });
+    const out = { reply: qna ? finalizeQna(parsed, r) : finalizeReply(parsed, r), provider };
+    // Alasan penyedia utama dilewati (tanpa kunci), agar peneliti bisa memeriksa pengaturan Netlify.
+    if (skipped?.length) {
+      out.catatan = redact(skipped.join(' | '));
+      console.warn('penyedia dilewati:', out.catatan);
+    }
+    return json(200, out, h);
   } catch (e) {
-    const detail = String(e.message || '').replace(/key=[^&\s]+/gi, 'key=***').slice(0, 300);
+    const detail = redact(e.message);
     console.error('tutor gagal:', detail);
     const status = e.status === 429 ? 429 : 502;
     return json(status, { error: status === 429 ? 'Layanan AI gratis sedang ramai. Coba lagi sebentar.' : 'Tutor AI sedang tidak dapat dihubungi.', detail }, h);
