@@ -21,7 +21,8 @@ const ALLOWED_ORIGINS = [
   'http://localhost:5173',
   'http://localhost:4173',
 ];
-const GEMINI_MODELS = () => [process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'].filter(Boolean);
+// Model "lite" lebih cepat (cukup untuk jawaban pendek); model lain sebagai cadangan.
+const GEMINI_MODELS = () => [...new Set([process.env.GEMINI_MODEL, 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-flash-latest'].filter(Boolean))];
 const POLLINATIONS_URL = 'https://text.pollinations.ai/openai';
 
 const hits = new Map();
@@ -61,32 +62,46 @@ async function withTimeout(ms, fn) {
 }
 
 /** Google Gemini. `turns`: [{role:'user'|'model', text}]. */
-export async function callGemini({ system, turns, schema, apiKey, fetchImpl = fetch }) {
-  let lastErr;
+export async function callGemini({ system, turns, schema, apiKey, fetchImpl = fetch, perModelMs = 7000, budgetMs = 16000 }) {
+  const notes = [];
+  const start = Date.now();
   for (const model of GEMINI_MODELS()) {
-    // Model 2.5 "berpikir" dulu sehingga lambat (>5 detik); untuk jawaban pendek, mode berpikir dimatikan.
+    const left = budgetMs - (Date.now() - start);
+    if (left < 1500) break;
+    // Model 2.5 "berpikir" dulu sehingga lambat; untuk jawaban pendek, mode berpikir dimatikan.
     const thinking = /2\.5/.test(model) ? { thinkingConfig: { thinkingBudget: 0 } } : {};
-    const res = await withTimeout(6500, (signal) => fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST',
-      signal,
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents: turns.map((t) => ({ role: t.role, parts: [{ text: t.text }] })),
-        generationConfig: { temperature: 0.4, maxOutputTokens: 2048, responseMimeType: 'application/json', responseSchema: schema, ...thinking },
-      }),
-    }));
-    if (res.status === 404) { lastErr = new Error(`model ${model} tidak tersedia`); continue; }
+    const t0 = Date.now();
+    let res;
+    try {
+      res = await withTimeout(Math.min(perModelMs, left), (signal) => fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        signal,
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: turns.map((t) => ({ role: t.role, parts: [{ text: t.text }] })),
+          generationConfig: { temperature: 0.4, maxOutputTokens: 2048, responseMimeType: 'application/json', responseSchema: schema, ...thinking },
+        }),
+      }));
+    } catch (e) {
+      notes.push(`${model}: ${e.name === 'AbortError' ? 'terlalu lama' : e.message} (${Date.now() - t0} ms)`);
+      continue; // model lambat/gagal jaringan → coba model berikutnya
+    }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      const err = new Error(data?.error?.message || `Gemini ${res.status}`);
-      err.status = res.status;
-      throw err;
+      const msg = data?.error?.message || `Gemini ${res.status}`;
+      notes.push(`${model}: ${res.status} ${msg}`);
+      // Kunci salah/ditolak berlaku untuk semua model → berhenti.
+      if (res.status === 400 || res.status === 401 || res.status === 403) break;
+      continue; // 404 (model tidak ada), 429 (kuota model), 5xx (sibuk) → model berikutnya
     }
     const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+    if (!text) { notes.push(`${model}: jawaban kosong`); continue; }
     return { parsed: parseModelJson(text), provider: `gemini:${model}` };
   }
-  throw lastErr || new Error('Tidak ada model Gemini yang tersedia');
+  const err = new Error(notes.join('; ') || 'Tidak ada model Gemini yang tersedia');
+  if (notes.some((n) => /: 429 /.test(n))) err.status = 429;
+  throw err;
 }
 
 /** Pemanggil API kompatibel OpenAI (Groq, Pollinations). */

@@ -213,3 +213,19 @@ describe('fungsi Netlify /api/tutor', () => {
     expect(parseModelJson('bukan json').pesan).toBe('bukan json');
   });
 });
+
+describe('Gemini: model lambat dilewati', () => {
+  it('timeout pada model pertama → model berikutnya menjawab; kunci salah → berhenti', async () => {
+    const seen = [];
+    const fake = (url, init) => {
+      seen.push(url);
+      if (seen.length === 1) return new Promise((_, rej) => init.signal.addEventListener('abort', () => rej(Object.assign(new Error('aborted'), { name: 'AbortError' }))));
+      return Promise.resolve(new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"pesan":"cepat"}' }] } }] }), { status: 200 }));
+    };
+    const out = await callGemini({ system: 's', turns: [{ role: 'user', text: 'x' }], schema: {}, apiKey: 'k', fetchImpl: fake, perModelMs: 50 });
+    expect(out.parsed.pesan).toBe('cepat');
+    expect(seen.length).toBe(2);
+    const bad = async () => new Response(JSON.stringify({ error: { message: 'API key not valid' } }), { status: 400 });
+    await expect(callGemini({ system: 's', turns: [], schema: {}, apiKey: 'k', fetchImpl: bad })).rejects.toThrow(/API key not valid/);
+  });
+});
