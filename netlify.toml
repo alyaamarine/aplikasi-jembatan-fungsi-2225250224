@@ -6,7 +6,8 @@
   publish = "dist"
 
 [functions]
-  # Tutor AI: proksi ke Google Gemini. Kunci di Netlify → Environment variables → GEMINI_API_KEY
+  # Tutor AI gratis: Gemini (GEMINI_API_KEY) → Groq (GROQ_API_KEY) → Pollinations.ai (tanpa kunci).
+  # Kunci diisi di Netlify → Project configuration → Environment variables, bukan di kode.
   directory = "netlify/functions"
   node_bundler = "esbuild"
 

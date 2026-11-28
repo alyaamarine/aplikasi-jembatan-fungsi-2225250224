@@ -13,6 +13,18 @@ Aturan Android: naikkan `versionCode` (bilangan bulat) setiap rilis, dan samakan
 - Spesifikasi materi (content.md), rencana evaluasi (evaluation.md), kebijakan data (privacy.md), panduan guru
 - Instrumen tes literasi matematika pre-test & post-test paralel (`instrumen/`)
 
+## [0.5.0] - 2026-11-28 — Tanya Kak Jembatan (chatbot tanya-jawab)
+
+### Ditambahkan
+- **Tanya Kak Jembatan**: chatbot tanya-jawab bebas di tab Tutor. Siswa bertanya saat tidak mengerti; tutor menjelaskan singkat dengan contoh kecil, lalu mengajukan pertanyaan cek pemahaman (RMT + beban kognitif). Ada contoh pertanyaan dan tombol "Masih bingung / Terlalu panjang / Paham"
+- Tombol **🤖 Tanya** di setiap soal modul: tutor membantu soal yang sedang dikerjakan tanpa memberi jawaban akhir (penjaga untuk 6 bentuk jawaban)
+- **Batas materi**: tutor hanya membantu materi Relasi & Fungsi aplikasi; pertanyaan di luar itu ditolak dengan sopan
+- **AI gratis tanpa kunci**: server mencoba Gemini → Groq → Pollinations.ai, sehingga chatbot tetap jalan walau belum ada kunci (tanpa kunci dibatasi ±1 jawaban/45 detik)
+- Jawaban dasar tanpa internet untuk konsep utama (kodomain–range, syarat fungsi, grafik, bilangan negatif, notasi)
+
+### Diubah
+- Dokumen & instrumen menyebut penyedia AI gratis dan fitur tanya-jawab; angket siswa 19 butir, validasi materi 28 butir
+
 ## [0.4.0] - 2026-11-27 — Tutor AI berbasis RMT
 
 ### Ditambahkan

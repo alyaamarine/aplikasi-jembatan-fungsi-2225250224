@@ -78,9 +78,9 @@ Siswa juga diminta memberi persetujuan lisan atau tertulis setelah tujuan peneli
 
 ## 9. Tutor AI (D15, sejak v0.4.0)
 
-- **Yang dikirim:** nomor soal (atau teks soal yang ditempel siswa), teks percakapan dengan tutor (maksimal 24 pesan terakhir), langkah, tingkat bantuan, dan sinyal "paham/bingung/terlalu banyak". **Tidak dikirim:** kode siswa, kode kelas, PIN, jawaban modul, atau telemetri.
-- **Jalur:** aplikasi → fungsi server Netlify milik peneliti (`/api/tutor`) → Google Gemini API. Kunci API hanya tersimpan di variabel lingkungan Netlify (`GEMINI_API_KEY`), tidak pernah ada di APK, web, atau GitHub. Server tidak menyimpan percakapan.
-- **Catatan tingkat gratis:** Google dapat memakai data dari API tingkat gratis untuk peningkatan layanannya. Karena itu siswa diingatkan (layar pembuka Tutor) agar **tidak menulis nama, nomor HP, atau data pribadi**.
-- **Di HP:** hanya event `tutor_turn` (nomor soal, langkah, status, tingkat bantuan, mode luring/AI). Teks percakapan tidak disimpan.
-- **Tanpa internet:** Tutor berjalan dalam mode terpandu lokal (rencana RMT yang sama, tanpa AI).
+- **Yang dikirim:** teks pertanyaan/percakapan dengan tutor (maksimal 24 pesan terakhir), nomor soal latihan atau ID soal modul yang sedang dikerjakan (bila siswa menekan "🤖 Tanya" di dalam soal), teks soal yang ditempel siswa, langkah, tingkat bantuan, dan sinyal "paham/bingung/terlalu banyak". **Tidak dikirim:** kode siswa, kode kelas, PIN, jawaban/nilai siswa, atau telemetri.
+- **Jalur:** aplikasi → fungsi server Netlify milik peneliti (`/api/tutor`) → satu layanan AI gratis, dicoba berurutan: Google Gemini (bila `GEMINI_API_KEY` diisi), Groq (bila `GROQ_API_KEY` diisi), lalu Pollinations.ai (tanpa kunci). Kunci hanya tersimpan di variabel lingkungan Netlify, tidak pernah ada di APK, web, atau GitHub. Karena lewat server peneliti, alamat IP siswa tidak diteruskan ke layanan AI. Server tidak menyimpan percakapan.
+- **Catatan tingkat gratis:** layanan AI gratis (Google, Groq, Pollinations) dapat mencatat atau memakai isi percakapan untuk peningkatan layanannya. Karena itu siswa diingatkan (layar pembuka Tutor dan di bawah kolom tanya) agar **tidak menulis nama, nomor HP, atau data pribadi**.
+- **Di HP:** hanya event `tutor_turn` (nomor soal, langkah, status, tingkat bantuan, mode luring/AI) dan `tutor_ask` (ID soal bila ada, sesuai materi atau tidak, luring/AI). Teks percakapan tidak disimpan.
+- **Tanpa internet:** bimbingan soal berjalan dalam mode terpandu lokal (rencana RMT yang sama), dan tanya-jawab memberi jawaban dasar dari daftar konsep aplikasi; tidak ada data yang dikirim.
 - Surat persetujuan orang tua perlu menyebut fitur ini sebelum dipakai dalam penelitian.

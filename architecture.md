@@ -146,7 +146,7 @@ Siswa/guru dapat mematikan 3D secara manual di Pengaturan.
 - Dexie tables: `profile`, `progress`, `attempts`, `events`, `settings` (skema di [api.md](api.md)).
 - Ekspor: CSV ke folder Documents via Capacitor Filesystem, lalu dibagikan lewat Share sheet.
 - Tidak ada SDK analitik pihak ketiga dan tidak ada iklan.
-- Pengecualian jaringan tunggal: **Tutor AI** (D15). Aplikasi → `https://jembatan-fungsi.netlify.app/api/tutor` (Netlify Function, kunci Gemini di server) → Google Gemini. Hanya teks percakapan yang dikirim, tanpa kode siswa; tanpa internet berlaku mode terpandu lokal. Rincian: [api.md §5](api.md), [privacy.md §9](privacy.md).
+- Pengecualian jaringan tunggal: **Tutor AI** (D15). Aplikasi → `https://jembatan-fungsi.netlify.app/api/tutor` (Netlify Function, kunci di server) → AI gratis (Gemini → Groq → Pollinations.ai tanpa kunci). Hanya teks percakapan (dan ID soal bila bertanya dari dalam soal) yang dikirim, tanpa kode siswa; tanpa internet berlaku mode terpandu/jawaban dasar lokal. Rincian: [api.md §5](api.md), [privacy.md §9](privacy.md).
 
 ## 7. Build & rilis
 

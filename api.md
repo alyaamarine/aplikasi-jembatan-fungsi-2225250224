@@ -182,6 +182,7 @@ interface Item {
 | `scene3d_open` / `scene3d_step` | `{ scene }` |
 | `load_rating` | `{ module, value }` (skala beban kognitif singkat) |
 | `tutor_turn` | `{ problem, step, status, help, offline }` (tanpa teks percakapan) |
+| `tutor_ask` | `{ item, sesuai, offline, guarded, signal }` (tanpa teks pertanyaan) |
 
 ### 4.4 Ekspor CSV (F14)
 
@@ -193,7 +194,7 @@ Kolom pertama selalu `studentCode`. Tidak ada kolom nama.
 
 ## 5. Tutor AI — `POST /api/tutor` (D15, aktif)
 
-Fungsi Netlify `netlify/functions/tutor.mjs` → Google Gemini. Kunci hanya di variabel lingkungan Netlify `GEMINI_API_KEY` (opsional `GEMINI_MODEL`).
+Fungsi Netlify `netlify/functions/tutor.mjs` → AI gratis, dicoba berurutan: Google Gemini (`GEMINI_API_KEY`, opsional `GEMINI_MODEL`) → Groq (`GROQ_API_KEY`, opsional `GROQ_MODEL`, bawaan `llama-3.3-70b-versatile`) → Pollinations.ai (tanpa kunci; opsional `POLLINATIONS_TOKEN`). Semua kunci hanya di variabel lingkungan Netlify.
 
 ```ts
 // Permintaan (tanpa kode siswa)
@@ -202,10 +203,14 @@ Fungsi Netlify `netlify/functions/tutor.mjs` → Google Gemini. Kunci hanya di v
 // Jawaban 200
 { reply: { pesan: string, langkah: number, fase: 1|2|3, fungsi_kognitif: string, alat: string,
            status: "bertanya"|"memberi_petunjuk"|"mengonfirmasi"|"selesai", guarded: boolean }, model: string }
-// Galat: 400 (permintaan), 429 (batas/kuota), 502 (AI gagal, + `detail`), 503 (kunci belum diisi). GET → { ok, configured }.
+// Mode tanya-jawab (Tanya Kak Jembatan)
+{ mode: "tanya", itemId?: string /* soal modul yang sedang dikerjakan */, messages: [...], signal?: ... }
+// Jawaban 200
+{ reply: { pesan: string, sesuai: boolean /* false = di luar materi */, saran: string /* "M3", "Lab", … */, guarded: boolean }, provider: string }
+// Galat: 400 (permintaan), 429 (semua penyedia penuh/batas), 502 (AI gagal, + `detail`). GET → { ok, gemini, groq, fallback }.
 ```
 
-Prompt sistem RMT + Cognitive Load disusun di server (`src/tutor/prompt.js`); `finalizeReply` mengganti balasan yang membocorkan `jawabanAkhir` sebelum bantuan tingkat 3. Bila gagal, klien memakai mode terpandu (`src/tutor/fallback.js`).
+Prompt sistem RMT + Cognitive Load + batas materi (`src/tutor/materi.js`) disusun di server (`src/tutor/prompt.js`). `finalizeReply` mengganti balasan yang membocorkan `jawabanAkhir` sebelum bantuan tingkat 3; `finalizeQna` + `leaksAnswer` (`src/tutor/items.js`) mencegah kebocoran jawaban soal modul. Bila AI gagal, klien memakai mode terpandu (`src/tutor/fallback.js`) atau jawaban dasar (`localAnswer`).
 
 ## 6. REST opsional — DIBEKUKAN (keputusan D3: offline + CSV)
 

@@ -10,7 +10,12 @@ Bisa dibuka di Chrome/browser apa pun (HP maupun laptop), tanpa memasang apa pun
 
 ## 🤖 Tutor AI "Kak Jembatan"
 
-Tab **Tutor** berisi chatbot yang membimbing siswa menyelesaikan soal Mathematical Literacy **langkah demi langkah** mengikuti tahapan *Rigorous Mathematical Thinking* (Kinard & Kozulin, 2008) dan prinsip *Cognitive Load Theory*. Tutor tidak langsung memberi jawaban: ia memberi pertanyaan pemandu, menamai fungsi kognitif yang dipakai siswa, meminta bukti logis, dan memberi bantuan 3 tingkat. AI-nya Google Gemini (tingkat gratis) lewat fungsi server Netlify (`netlify/functions/tutor.mjs`), sehingga kunci API tidak pernah ada di APK. Tanpa internet, tutor tetap jalan dalam mode terpandu.
+Chatbot interaktif di tab **Tutor** dan tombol **🤖 Tanya** di setiap soal:
+
+- **Tanya Kak Jembatan**: siswa bertanya bebas saat tidak mengerti. Tutor **hanya membantu materi Relasi & Fungsi aplikasi** (pertanyaan lain ditolak dengan sopan) dan tidak memberi jawaban akhir soal.
+- **Latihan soal bersama tutor**: 4 soal Mathematical Literacy (satu per indikator) dibimbing **langkah demi langkah** mengikuti *Rigorous Mathematical Thinking* (Kinard & Kozulin, 2008) dan *Cognitive Load Theory*: pertanyaan pemandu, nama fungsi kognitif, bukti logis, bantuan 3 tingkat.
+
+AI-nya **gratis**: fungsi server Netlify (`netlify/functions/tutor.mjs`) mencoba Google Gemini → Groq → Pollinations.ai (tanpa kunci). Kunci API tidak pernah ada di APK. Tanpa internet, tutor tetap memberi jawaban dasar dan mode terpandu.
 
 ## ⬇️ Unduh Aplikasi
 
@@ -24,7 +29,7 @@ Cara memasang: buka berkas APK di HP → izinkan *"Instal dari sumber ini"* bila
 | Mata kuliah | Algoritma dan Pemrograman |
 | Bahasa | JavaScript (aplikasi) & Python (alat peneliti) |
 
-> Status: **tahap Develop (ADDIE), versi 0.4.0 — konten lengkap**. Keenam modul M1–M6 (48 butir), Cek Kesiapan + Pemanasan Bilangan Negatif, Tutor AI berbasis RMT (4 soal literasi), Lab dengan 4 scene 3D, Kamus Notasi, Mode Guru, dan ekspor CSV sudah berjalan. Konten **belum divalidasi ahli** dan **belum diuji di HP siswa**.
+> Status: **tahap Develop (ADDIE), versi 0.5.0 — konten lengkap**. Keenam modul M1–M6 (48 butir), Cek Kesiapan + Pemanasan Bilangan Negatif, Tutor AI berbasis RMT (tanya-jawab bebas + 4 soal literasi), Lab dengan 4 scene 3D, Kamus Notasi, Mode Guru, dan ekspor CSV sudah berjalan. Konten **belum divalidasi ahli** dan **belum diuji di HP siswa**.
 
 ## Kenapa aplikasi ini?
 

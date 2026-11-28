@@ -73,5 +73,17 @@ await page.getByRole('button', { name: 'Sembunyikan' }).click();
 await page.waitForTimeout(400);
 await shot('11-tutor-percakapan');
 
+// 9. Tanya Kak Jembatan (tanya-jawab bebas, balasan ditiru)
+await page.unroute('**/api/tutor');
+await page.route('**/api/tutor', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ reply: {
+  pesan: 'Kodomain adalah SEMUA anggota himpunan kanan (kuning). Range hanya anggota kodomain yang KENA PANAH (hijau). Contoh: A = {1, 2}, B = {3, 4, 5}, panah 1→3 dan 2→4. Coba tebak: apa range-nya?',
+  sesuai: true, saran: 'M3' } }) }));
+await page.getByRole('button', { name: '← Pilih soal' }).click();
+await page.getByRole('button', { name: 'Mulai bertanya →' }).click();
+await page.getByRole('button', { name: 'Apa beda kodomain dan range?' }).click();
+await page.getByText('Lihat juga: modul M3').waitFor();
+await page.waitForTimeout(300);
+await shot('12-tutor-tanya');
+
 await browser.close();
 console.log(`Tangkapan layar disimpan di ${OUT}`);

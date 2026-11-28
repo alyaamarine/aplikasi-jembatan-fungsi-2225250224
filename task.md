@@ -79,7 +79,9 @@
 - [x] Chatbot "Kak Jembatan": 4 soal literasi (satu per indikator) + soal sendiri, rencana bimbingan RMT 5 langkah/3 fase
 - [x] Pengelolaan beban kognitif (satu langkah per pesan, sinyal Paham/Bingung/Terlalu banyak, bantuan 3 tingkat, penjaga jawaban akhir)
 - [x] Proksi Gemini di Netlify Function; mode terpandu tanpa internet; tes unit & e2e
-- [ ] Kunci Gemini valid di Netlify (`GEMINI_API_KEY`) & uji percakapan nyata ⏳
+- [x] Tanya-jawab bebas "Tanya Kak Jembatan" + tombol "🤖 Tanya" di soal; batas materi; penjaga jawaban 6 bentuk soal
+- [x] AI gratis tanpa kunci (Pollinations) sebagai cadangan; diuji nyata di server Netlify
+- [ ] Kunci gratis Gemini atau Groq yang valid di Netlify agar tidak terkena batas 1 jawaban/45 detik ⏳
 - [x] Revisi surat persetujuan, surat izin, panduan, angket, dan lembar validasi untuk fitur Tutor
 
 ## D. Implement
