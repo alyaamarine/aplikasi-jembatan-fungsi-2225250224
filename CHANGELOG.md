@@ -22,6 +22,9 @@ Aturan Android: naikkan `versionCode` (bilangan bulat) setiap rilis, dan samakan
 - **AI gratis tanpa kunci**: server mencoba Gemini → Groq → Pollinations.ai, sehingga chatbot tetap jalan walau belum ada kunci (tanpa kunci dibatasi ±1 jawaban/45 detik)
 - Jawaban dasar tanpa internet untuk konsep utama (kodomain–range, syarat fungsi, grafik, bilangan negatif, notasi)
 
+### Diperbaiki (server, tanpa perlu APK baru)
+- Gemini sempat melewati batas waktu karena mode "berpikir"; kini model lite dicoba dulu dan model yang lambat dilewati (jawaban ±2 detik)
+
 ### Diubah
 - Dokumen & instrumen menyebut penyedia AI gratis dan fitur tanya-jawab; angket siswa 19 butir, validasi materi 28 butir
 

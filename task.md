@@ -81,7 +81,7 @@
 - [x] Proksi Gemini di Netlify Function; mode terpandu tanpa internet; tes unit & e2e
 - [x] Tanya-jawab bebas "Tanya Kak Jembatan" + tombol "🤖 Tanya" di soal; batas materi; penjaga jawaban 6 bentuk soal
 - [x] AI gratis tanpa kunci (Pollinations) sebagai cadangan; diuji nyata di server Netlify
-- [ ] Kunci gratis Gemini atau Groq yang valid di Netlify agar tidak terkena batas 1 jawaban/45 detik ⏳
+- [x] Kunci Gemini gratis yang valid di Netlify; diuji nyata 2026-11-28: dijawab Gemini (flash-lite) dalam ±2 detik
 - [x] Revisi surat persetujuan, surat izin, panduan, angket, dan lembar validasi untuk fitur Tutor
 
 ## D. Implement

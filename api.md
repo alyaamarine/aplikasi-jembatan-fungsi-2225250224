@@ -194,7 +194,7 @@ Kolom pertama selalu `studentCode`. Tidak ada kolom nama.
 
 ## 5. Tutor AI — `POST /api/tutor` (D15, aktif)
 
-Fungsi Netlify `netlify/functions/tutor.mjs` → AI gratis, dicoba berurutan: Google Gemini (`GEMINI_API_KEY`, opsional `GEMINI_MODEL`) → Groq (`GROQ_API_KEY`, opsional `GROQ_MODEL`, bawaan `llama-3.3-70b-versatile`) → Pollinations.ai (tanpa kunci; opsional `POLLINATIONS_TOKEN`). Semua kunci hanya di variabel lingkungan Netlify.
+Fungsi Netlify `netlify/functions/tutor.mjs` → AI gratis, dicoba berurutan: Google Gemini (`GEMINI_API_KEY`, opsional `GEMINI_MODEL`; model lite dicoba dulu, model yang lambat >7 detik dilewati) → Groq (`GROQ_API_KEY`, opsional `GROQ_MODEL`, bawaan `llama-3.3-70b-versatile`) → Pollinations.ai (tanpa kunci; opsional `POLLINATIONS_TOKEN`). Semua kunci hanya di variabel lingkungan Netlify.
 
 ```ts
 // Permintaan (tanpa kode siswa)
@@ -206,7 +206,7 @@ Fungsi Netlify `netlify/functions/tutor.mjs` → AI gratis, dicoba berurutan: Go
 // Mode tanya-jawab (Tanya Kak Jembatan)
 { mode: "tanya", itemId?: string /* soal modul yang sedang dikerjakan */, messages: [...], signal?: ... }
 // Jawaban 200
-{ reply: { pesan: string, sesuai: boolean /* false = di luar materi */, saran: string /* "M3", "Lab", … */, guarded: boolean }, provider: string }
+{ reply: { pesan: string, sesuai: boolean /* false = di luar materi */, saran: string /* "M3", "Lab", … */, guarded: boolean }, provider: string, catatan?: string /* alasan penyedia utama dilewati, tanpa kunci */ }
 // Galat: 400 (permintaan), 429 (semua penyedia penuh/batas), 502 (AI gagal, + `detail`). GET → { ok, gemini, groq, fallback }.
 ```
 
