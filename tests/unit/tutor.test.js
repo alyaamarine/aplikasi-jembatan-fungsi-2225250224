@@ -1,9 +1,10 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { PROBLEMS, getProblem } from '../../src/tutor/problems.js';
-import { buildSystemPrompt, sanitizeRequest, finalizeReply, LIMITS } from '../../src/tutor/prompt.js';
+import { buildSystemPrompt, buildQnaPrompt, sanitizeRequest, finalizeReply, finalizeQna, LIMITS } from '../../src/tutor/prompt.js';
 import { localOpening, localHint, localNext } from '../../src/tutor/fallback.js';
-import handler, { callGemini } from '../../netlify/functions/tutor.mjs';
-
+import { localAnswer, MATERI_RINGKAS } from '../../src/tutor/materi.js';
+import { findItem, leaksAnswer, itemCount, allItems, describeItem } from '../../src/tutor/items.js';
+import handler, { callGemini, callAI, parseModelJson } from '../../netlify/functions/tutor.mjs';
 const BANNED = ['rental sepeda', 'kostum', 'parkir', 'penitipan tas', 'loker', 'pendingin', 'freezer', 'pulpen', 'buku tulis', 'tangki', 'fotokopi', 'ojek'];
 
 describe('rencana RMT soal tutor', () => {
@@ -80,37 +81,135 @@ describe('mode terpandu tanpa internet', () => {
   });
 });
 
+describe('mode Tanya Kak Jembatan', () => {
+  it('memuat seluruh bank soal', () => expect(itemCount()).toBe(60));
+  it('prompt membatasi materi dan memuat soal yang sedang dikerjakan', () => {
+    const r = sanitizeRequest({ mode: 'tanya', itemId: 'M3-RANGE-001', messages: [{ role: 'user', text: 'bingung' }] });
+    const sys = buildQnaPrompt(r);
+    for (const k of ['DI LUAR MATERI', 'tolak dengan sopan', 'JANGAN beri jawaban akhir', 'M3 Domain, Kodomain, Range', 'germane', 'RAHASIA'])
+      expect(sys).toContain(k);
+    expect(sys).toContain('{2, 4, 6}'); // jawaban rahasia hanya untuk model
+  });
+  it('menolak permintaan tanpa pertanyaan; itemId tak dikenal diabaikan', () => {
+    expect(() => sanitizeRequest({ mode: 'tanya', messages: [] })).toThrow();
+    expect(sanitizeRequest({ mode: 'tanya', itemId: 'X', messages: [{ role: 'user', text: 'hai' }] }).item).toBeNull();
+  });
+  it('balasan di luar materi yang panjang diganti penolakan standar', () => {
+    const r = sanitizeRequest({ mode: 'tanya', messages: [{ role: 'user', text: 'buat esai' }] });
+    const out = finalizeQna({ pesan: 'x'.repeat(500), sesuai: false }, r);
+    expect(out.sesuai).toBe(false);
+    expect(out.pesan).toContain('hanya bisa membantu materi Relasi dan Fungsi');
+  });
+  it('penjaga: jawaban soal yang sedang dikerjakan tidak dibocorkan', () => {
+    const r = sanitizeRequest({ mode: 'tanya', itemId: 'M3-RANGE-001', messages: [{ role: 'user', text: 'jawabannya apa?' }] });
+    const out = finalizeQna({ pesan: 'Range-nya adalah {2, 4, 6}.', sesuai: true }, r);
+    expect(out.guarded).toBe(true);
+    expect(out.pesan).not.toContain('{2, 4, 6}');
+    expect(out.pesan).toContain(findItem('M3-RANGE-001').hints[0]);
+  });
+});
+
+describe('penjaga per bentuk jawaban (semua soal bank)', () => {
+  const first = (ask) => allItems().find((it) => it.ask === ask);
+  it('range/domain', () => {
+    const it = findItem('M3-RANGE-001');
+    expect(leaksAnswer(it, 'Jadi range = {2,4,6}')).toBe(true);
+    expect(leaksAnswer(it, 'Angka mana yang kena panah?')).toBe(false);
+    expect(leaksAnswer(it, 'Ya, {2, 4, 6} benar!', 'range nya {2,4,6}')).toBe(false);
+  });
+  it('value', () => {
+    const it = first('value');
+    expect(leaksAnswer(it, `Hasilnya = ${it.answer}.`)).toBe(true);
+    expect(leaksAnswer(it, 'Kalikan dulu, lalu jumlahkan. Berapa hasilmu?')).toBe(false);
+  });
+  it('is_function', () => {
+    const it = first('is_function');
+    expect(leaksAnswer(it, `Relasi ini ${it.answer ? 'merupakan' : 'bukan'} fungsi.`)).toBe(true);
+    expect(leaksAnswer(it, 'Coba periksa: apakah relasi ini merupakan fungsi?')).toBe(false);
+  });
+  it('choice', () => {
+    const it = first('choice');
+    expect(leaksAnswer(it, `Jawabannya ${String.fromCharCode(65 + it.answer)}.`)).toBe(true);
+    expect(leaksAnswer(it, 'Bandingkan setiap pilihan dengan syarat fungsi.')).toBe(false);
+  });
+  it('draw', () => {
+    const it = first('draw');
+    const all = it.answer.map(([x, y]) => `(${x}, ${y})`).join(', ');
+    expect(leaksAnswer(it, `Pasangannya ${all}.`)).toBe(true);
+    expect(leaksAnswer(it, 'Mulai dari x = 1: ke mana panahnya?')).toBe(false);
+  });
+  it('describeItem berhasil untuk semua 60 soal', () => {
+    for (const it of allItems()) expect(describeItem(it)).toContain('JAWABAN (RAHASIA');
+  });
+});
+
+describe('jawaban luring (tanpa internet)', () => {
+  it('menjawab konsep dasar dan menolak topik lain', () => {
+    expect(localAnswer('Apa beda kodomain dan range?').pesan).toContain('KENA PANAH');
+    expect(localAnswer('kapan relasi disebut fungsi').saran).toBe('M2');
+    expect(localAnswer('siapa presiden pertama?').sesuai).toBe(false);
+    expect(MATERI_RINGKAS).toContain('DI LUAR MATERI');
+  });
+});
+
 describe('fungsi Netlify /api/tutor', () => {
-  afterEach(() => { delete process.env.GEMINI_API_KEY; vi.unstubAllGlobals(); });
+  afterEach(() => { delete process.env.GEMINI_API_KEY; delete process.env.GROQ_API_KEY; vi.unstubAllGlobals(); });
   const post = (body, origin = 'https://localhost') =>
     new Request('https://x/api/tutor', { method: 'POST', headers: { 'Content-Type': 'application/json', origin }, body: JSON.stringify(body) });
+  const okJson = (obj) => new Response(JSON.stringify(obj), { status: 200 });
+  const openaiReply = (content) => okJson({ choices: [{ message: { content } }] });
 
-  it('503 bila kunci belum diisi', async () => {
-    const res = await handler(post({ problemId: 'T1', messages: [] }));
-    expect(res.status).toBe(503);
-  });
-  it('meneruskan ke Gemini dengan prompt sistem & CORS untuk APK', async () => {
-    process.env.GEMINI_API_KEY = 'uji';
-    const fake = vi.fn(async (url, init) => {
+  it('tanpa kunci memakai Pollinations (gratis) untuk mode tanya', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url, init) => {
+      expect(url).toContain('pollinations');
       const body = JSON.parse(init.body);
-      expect(url).toContain(':generateContent');
-      expect(init.headers['x-goog-api-key']).toBe('uji');
-      expect(body.systemInstruction.parts[0].text).toContain('RIGOROUS MATHEMATICAL THINKING');
-      expect(body.contents[0].role).toBe('user');
-      return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ pesan: 'Apa yang ditanyakan?', langkah: 1, fase: 1, fungsi_kognitif: 'Mendefinisikan masalah', alat: 'Bahasa', status: 'bertanya' }) }] } }] }), { status: 200 });
-    });
-    vi.stubGlobal('fetch', fake);
-    const res = await handler(post({ problemId: 'T1', messages: [{ role: 'user', text: 'halo' }] }));
+      expect(body.messages[0].content).toContain('DI LUAR MATERI');
+      expect(init.body).not.toContain('studentCode');
+      return openaiReply(JSON.stringify({ pesan: 'Range adalah yang kena panah. Contohnya?', sesuai: true, saran: 'M3' }));
+    }));
+    const res = await handler(post({ mode: 'tanya', messages: [{ role: 'user', text: 'apa itu range?' }] }));
     expect(res.status).toBe(200);
+    const d = await res.json();
+    expect(d.provider).toBe('pollinations');
+    expect(d.reply.sesuai).toBe(true);
     expect(res.headers.get('access-control-allow-origin')).toBe('https://localhost');
-    const data = await res.json();
-    expect(data.reply.pesan).toBe('Apa yang ditanyakan?');
   });
-  it('mencoba model berikutnya bila model tidak tersedia', async () => {
+
+  it('urutan penyedia: Gemini gagal → Groq', async () => {
+    const calls = [];
+    vi.stubGlobal('fetch', async (url) => {
+      calls.push(url);
+      if (url.includes('generativelanguage')) return new Response(JSON.stringify({ error: { message: 'API key not valid' } }), { status: 400 });
+      return openaiReply('{"pesan":"ok","sesuai":true}');
+    });
+    const out = await callAI({ system: 's', turns: [{ role: 'user', text: 'hai' }], schema: {} }, { GEMINI_API_KEY: 'salah', GROQ_API_KEY: 'g' });
+    expect(out.provider).toMatch(/^groq/);
+    expect(calls[0]).toContain('generativelanguage');
+    expect(calls.at(-1)).toContain('groq');
+  });
+
+  it('semua penyedia penuh → 429', async () => {
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ error: 'Free limit reached: 1 reply every 45 seconds per IP' }), { status: 429 }));
+    const res = await handler(post({ mode: 'tanya', messages: [{ role: 'user', text: 'apa itu fungsi?' }] }));
+    expect(res.status).toBe(429);
+  });
+
+  it('bimbingan soal: prompt RMT diteruskan ke Gemini; model 404 dilewati', async () => {
     let n = 0;
-    const fake = async () => (++n === 1 ? new Response('{}', { status: 404 }) : new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"pesan":"ok"}' }] } }] })));
-    const out = await callGemini({ system: 's', contents: [], apiKey: 'k', fetchImpl: fake });
+    const fake = async (url, init) => {
+      n++;
+      if (n === 1) return new Response('{}', { status: 404 });
+      expect(JSON.parse(init.body).systemInstruction.parts[0].text).toContain('RIGOROUS MATHEMATICAL THINKING');
+      return okJson({ candidates: [{ content: { parts: [{ text: '{"pesan":"ok"}' }] } }] });
+    };
+    const system = buildSystemPrompt(sanitizeRequest({ problemId: 'T1', messages: [] }));
+    const out = await callGemini({ system, turns: [{ role: 'user', text: 'x' }], schema: {}, apiKey: 'k', fetchImpl: fake });
     expect(out.parsed.pesan).toBe('ok');
     expect(n).toBe(2);
+  });
+
+  it('parseModelJson toleran terhadap teks tambahan', () => {
+    expect(parseModelJson('```json\n{"pesan":"hai","sesuai":true}\n```').pesan).toBe('hai');
+    expect(parseModelJson('bukan json').pesan).toBe('bukan json');
   });
 });

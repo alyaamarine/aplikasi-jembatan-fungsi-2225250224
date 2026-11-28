@@ -52,6 +52,61 @@ await p.waitForTimeout(300);
 check('tingkat bantuan dikirim', lastBody.helpLevel === 1);
 if (OUT) await p.screenshot({ path: `${OUT}/tutor-ai.png`, fullPage: true });
 
+// 3) Tanya Kak Jembatan (tanya-jawab bebas, AI tiruan)
+await p.unroute('**/api/tutor');
+await p.route('**/api/tutor', async (r) => {
+  lastBody = JSON.parse(r.request().postData());
+  const off = /presiden/i.test(lastBody.messages.at(-1).text);
+  await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ reply: off
+    ? { pesan: 'Maaf, aku hanya membantu materi Relasi dan Fungsi.', sesuai: false, saran: '' }
+    : { pesan: 'Range adalah anggota kodomain yang kena panah. Apa contohnya?', sesuai: true, saran: 'M3' } }) });
+});
+await p.getByRole('button', { name: '← Pilih soal' }).click();
+await p.getByRole('button', { name: 'Mulai bertanya →' }).click();
+await p.getByRole('button', { name: 'Apa beda kodomain dan range?' }).click();
+await p.getByText('kena panah. Apa contohnya').waitFor();
+check('tanya-jawab: jawaban AI tampil + saran modul', await p.getByText('Lihat juga: modul M3').isVisible());
+check('tanya-jawab: mode "tanya" tanpa kode siswa', lastBody.mode === 'tanya' && !JSON.stringify(lastBody).includes('studentCode') && lastBody.messages.length === 1);
+await p.getByLabel('Tulis pertanyaanmu').fill('Siapa presiden pertama?');
+await p.getByLabel('Tulis pertanyaanmu').press('Enter');
+await p.getByText('hanya membantu materi Relasi dan Fungsi').waitFor();
+check('tanya-jawab: Enter mengirim & riwayat dikirim', lastBody.messages.length === 3);
+if (OUT) await p.screenshot({ path: `${OUT}/tanya.png`, fullPage: true });
+
+// 4) AI tidak terjangkau → jawaban dasar luring
+await p.unroute('**/api/tutor');
+await p.route('**/api/tutor', (r) => r.fulfill({ status: 429, contentType: 'application/json', body: '{"error":"ramai"}' }));
+await p.getByLabel('Tulis pertanyaanmu').fill('kapan relasi disebut fungsi?');
+await p.getByRole('button', { name: 'Kirim' }).click();
+await p.getByText('sedang ramai').waitFor();
+check('luring: jawaban dasar + pesan ramai', await p.getByText('TEPAT SATU pasangan').isVisible());
+
+// 5) Tombol 🤖 Tanya di dalam soal modul
+await p.unroute('**/api/tutor');
+await p.route('**/api/tutor', async (r) => {
+  lastBody = JSON.parse(r.request().postData());
+  await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ reply: { pesan: 'Angka mana di B yang kena panah?', sesuai: true, saran: '' } }) });
+});
+await p.goto(URL + '#modul/M3'); await p.reload();
+for (let i = 0; i < 12 && !(await p.getByRole('button', { name: '🤖 Tanya' }).isVisible()); i++) {
+  const next = p.getByRole('button', { name: /Lanjut|Mulai|Coba/ }).first();
+  if (await next.isVisible()) await next.click(); else break;
+  await p.waitForTimeout(200);
+}
+const askBtn = p.getByRole('button', { name: '🤖 Tanya' });
+if (await askBtn.isVisible()) {
+  await askBtn.click();
+  await p.getByLabel('Tulis pertanyaanmu').fill('aku bingung');
+  await p.getByRole('button', { name: 'Kirim' }).click();
+  await p.getByText('Angka mana di B yang kena panah').waitFor();
+  check('tanya dari soal: itemId soal ikut dikirim', typeof lastBody.itemId === 'string' && lastBody.itemId.startsWith('M3'));
+  if (OUT) await p.screenshot({ path: `${OUT}/tanya-soal.png` });
+  await p.getByRole('button', { name: 'Tutup tanya-jawab' }).click();
+  check('tanya dari soal: bisa ditutup', !(await p.getByRole('dialog').isVisible()));
+} else {
+  check('tombol 🤖 Tanya ditemukan di soal modul', false);
+}
+
 check('tanpa error JS', errors.length === 0);
 console.log(`${pass}/${pass + fail} pemeriksaan lolos`);
 await b.close();

@@ -7,6 +7,7 @@ import ArrowDiagram from './ArrowDiagram.jsx';
 import CartesianPlot from './CartesianPlot.jsx';
 import SubstitutionStepper from './SubstitutionStepper.jsx';
 import RichText from './RichText.jsx';
+import AskTutor from './AskTutor.jsx';
 
 const sameSet = (a, b) => a.length === b.length && a.every((v) => b.includes(v));
 
@@ -35,6 +36,7 @@ export default function ItemPlayer({ item, onComplete }) {
   const [short, setShort] = useState(false);
   const [explain, setExplain] = useState('');
   const [revealed, setRevealed] = useState(false);
+  const [asking, setAsking] = useState(false);
   const t0 = useRef(Date.now());
 
   const chips = item.ask === 'domain' ? sortValues([...new Set([...(g.domain ?? []), ...codomain])]) : codomain;
@@ -207,12 +209,18 @@ export default function ItemPlayer({ item, onComplete }) {
 
           <div className="row" style={{ marginTop: 10 }}>
             {!done && <button className="btn" onClick={askHint} disabled={hintLevel >= 3}>💡 {hintLevel === 0 ? 'Butuh bantuan?' : `Bantuan lagi (${hintLevel}/3)`}</button>}
+            {!done && <button className="btn" onClick={() => setAsking(true)}>🤖 Tanya</button>}
             {!done && hintLevel >= 3 && wrong >= 4 && <button className="btn" onClick={() => { setRevealed(true); logEvent('answer_revealed', { itemId: item.id }); }}>Tampilkan jawaban</button>}
             <span className="grow" />
             {done
               ? <button className="btn primary" onClick={finish}>Lanjut →</button>
               : <button className="btn primary" onClick={check} disabled={!canCheck}>Cek</button>}
           </div>
+        </div>
+      )}
+      {asking && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Tanya Kak Jembatan" onClick={(e) => { if (e.target === e.currentTarget) setAsking(false); }}>
+          <div className="modal-sheet"><AskTutor item={{ id: item.id, prompt: item.prompt }} onClose={() => setAsking(false)} /></div>
         </div>
       )}
     </div>

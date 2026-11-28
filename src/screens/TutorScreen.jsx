@@ -4,6 +4,7 @@ import { askTutor } from '../tutor/client.js';
 import { localOpening, localAfterAnswer, localHint, localNext } from '../tutor/fallback.js';
 import { useSettings } from '../store/settings.js';
 import { logEvent } from '../telemetry/index.js';
+import AskTutor from '../components/AskTutor.jsx';
 
 const SIGNALS = [
   ['paham', '👍 Paham'],
@@ -17,9 +18,9 @@ function Notice({ onOk }) {
     <div className="card" style={{ borderColor: 'var(--accent)' }}>
       <h2>🤖 Tentang Tutor AI</h2>
       <ul className="small" style={{ paddingLeft: 18, margin: '6px 0' }}>
-        <li>Kak Jembatan membimbingmu <b>langkah demi langkah</b>. Ia tidak langsung memberi jawaban.</li>
-        <li>Pesanmu dikirim lewat internet ke layanan AI (Google Gemini). <b>Jangan menulis nama, nomor HP, atau data pribadi.</b></li>
-        <li>Kode siswa tidak ikut dikirim. Tanpa internet, Tutor tetap bisa dipakai dalam mode terpandu.</li>
+        <li>Kak Jembatan menjawab pertanyaanmu tentang <b>materi Relasi dan Fungsi</b> dan membimbing soal <b>langkah demi langkah</b>. Ia tidak langsung memberi jawaban soal.</li>
+        <li>Pesanmu dikirim lewat internet ke layanan AI gratis (Google Gemini atau Pollinations.ai). <b>Jangan menulis nama, nomor HP, atau data pribadi.</b></li>
+        <li>Kode siswa tidak ikut dikirim. Tanpa internet, Tutor tetap bisa dipakai dengan jawaban dasar dan mode terpandu.</li>
       </ul>
       <div className="row"><span className="grow" /><button className="btn primary" onClick={onOk}>Saya mengerti</button></div>
     </div>
@@ -179,14 +180,27 @@ export default function TutorScreen() {
   const { tutorNoticeSeen, set } = useSettings();
   const [source, setSource] = useState(null);
   const [custom, setCustom] = useState('');
+  const [asking, setAsking] = useState(false);
 
   if (!tutorNoticeSeen) return <Notice onOk={() => set({ tutorNoticeSeen: true })} />;
+  if (asking) return (
+    <div>
+      <div className="row" style={{ marginBottom: 8 }}><button className="btn" onClick={() => setAsking(false)}>← Kembali</button></div>
+      <AskTutor />
+    </div>
+  );
   if (source) return <Chat key={source.problemId || source.custom} source={source} onExit={() => setSource(null)} />;
 
   return (
     <div>
+      <div className="card" style={{ borderColor: 'var(--accent)' }}>
+        <h2>💬 Tanya Kak Jembatan</h2>
+        <p className="small muted" style={{ marginTop: 0 }}>Belum paham? Tanyakan apa saja tentang relasi, fungsi, domain, kodomain, range, rumus, grafik, atau notasi.</p>
+        <div className="row"><span className="grow" /><button className="btn primary" onClick={() => setAsking(true)}>Mulai bertanya →</button></div>
+      </div>
+      <h2 className="small muted" style={{ margin: "14px 0 6px" }}>LATIHAN SOAL BERSAMA TUTOR</h2>
       <p className="small muted" style={{ marginTop: 0 }}>
-        Pilih soal. Kak Jembatan akan membimbingmu berpikir dalam 3 fase RMT: memahami masalah → memakai alat matematika → membuktikan &amp; merefleksi.
+        Kak Jembatan membimbingmu berpikir dalam 3 fase RMT: memahami masalah → memakai alat matematika → membuktikan &amp; merefleksi.
       </p>
       {PROBLEMS.map((p) => (
         <div key={p.id} className="card">

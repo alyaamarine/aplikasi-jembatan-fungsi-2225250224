@@ -1,10 +1,16 @@
 /**
- * Netlify Function: proksi Tutor AI → Google Gemini (tingkat gratis Google AI Studio).
- * Kunci API hanya ada di variabel lingkungan Netlify (GEMINI_API_KEY), tidak pernah di APK/web/GitHub.
- * Prompt sistem RMT + Cognitive Load disusun DI SINI (src/tutor/prompt.js), klien hanya mengirim percakapan.
+ * Netlify Function /api/tutor — chatbot "Kak Jembatan" (gratis).
+ * Penyedia AI berurutan (semuanya gratis):
+ *   1. Google Gemini (tingkat gratis) — bila GEMINI_API_KEY diisi di Netlify dan valid.
+ *   2. Groq (tingkat gratis)          — bila GROQ_API_KEY diisi di Netlify dan valid.
+ *   3. Pollinations.ai (tanpa kunci)  — cadangan terakhir; terbatas ±1 jawaban/45 detik per IP.
+ * Prompt sistem (RMT + Cognitive Load + batas materi) disusun DI SINI; klien hanya mengirim percakapan.
  * Tidak ada kode siswa/nama yang dikirim; percakapan tidak disimpan di server.
  */
-import { buildSystemPrompt, sanitizeRequest, finalizeReply, RESPONSE_SCHEMA, OPENING_CUE } from '../../src/tutor/prompt.js';
+import {
+  buildSystemPrompt, buildQnaPrompt, sanitizeRequest, finalizeReply, finalizeQna,
+  RESPONSE_SCHEMA, QNA_SCHEMA, OPENING_CUE,
+} from '../../src/tutor/prompt.js';
 
 const ALLOWED_ORIGINS = [
   'https://jembatan-fungsi.netlify.app',
@@ -15,9 +21,9 @@ const ALLOWED_ORIGINS = [
   'http://localhost:5173',
   'http://localhost:4173',
 ];
-const MODELS = () => [process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'].filter(Boolean);
+const GEMINI_MODELS = () => [process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'].filter(Boolean);
+const POLLINATIONS_URL = 'https://text.pollinations.ai/openai';
 
-// Pembatas sederhana per IP (berlaku selama instance fungsi hangat).
 const hits = new Map();
 function rateLimited(ip) {
   const now = Date.now();
@@ -31,7 +37,7 @@ function cors(origin) {
   const allow = ALLOWED_ORIGINS.includes(origin) || /^https:\/\/[a-z0-9-]+--jembatan-fungsi\.netlify\.app$/.test(origin || '');
   return {
     'Access-Control-Allow-Origin': allow ? origin : ALLOWED_ORIGINS[0],
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Vary': 'Origin',
   };
@@ -40,24 +46,34 @@ function cors(origin) {
 const json = (status, data, headers) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...headers } });
 
-/** Panggil Gemini; coba beberapa nama model bila yang pertama tidak tersedia (404). */
-export async function callGemini({ system, contents, apiKey, fetchImpl = fetch }) {
+/** Ambil objek JSON dari teks model (toleran terhadap ```json … ``` atau teks tambahan). */
+export function parseModelJson(text) {
+  try { return JSON.parse(text); } catch { /* lanjut */ }
+  const m = String(text).match(/\{[\s\S]*\}/);
+  if (m) { try { return JSON.parse(m[0]); } catch { /* lanjut */ } }
+  return { pesan: String(text).trim() };
+}
+
+async function withTimeout(ms, fn) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), ms);
+  try { return await fn(ctrl.signal); } finally { clearTimeout(t); }
+}
+
+/** Google Gemini. `turns`: [{role:'user'|'model', text}]. */
+export async function callGemini({ system, turns, schema, apiKey, fetchImpl = fetch }) {
   let lastErr;
-  for (const model of MODELS()) {
-    const res = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+  for (const model of GEMINI_MODELS()) {
+    const res = await withTimeout(5000, (signal) => fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
+      signal,
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: system }] },
-        contents,
-        generationConfig: {
-          temperature: 0.5,
-          maxOutputTokens: 2048,
-          responseMimeType: 'application/json',
-          responseSchema: RESPONSE_SCHEMA,
-        },
+        contents: turns.map((t) => ({ role: t.role, parts: [{ text: t.text }] })),
+        generationConfig: { temperature: 0.4, maxOutputTokens: 2048, responseMimeType: 'application/json', responseSchema: schema },
       }),
-    });
+    }));
     if (res.status === 404) { lastErr = new Error(`model ${model} tidak tersedia`); continue; }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
@@ -66,22 +82,66 @@ export async function callGemini({ system, contents, apiKey, fetchImpl = fetch }
       throw err;
     }
     const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
-    let parsed;
-    try { parsed = JSON.parse(text); } catch { parsed = { pesan: text }; }
-    return { parsed, model };
+    return { parsed: parseModelJson(text), provider: `gemini:${model}` };
   }
-  throw lastErr || new Error('Tidak ada model yang tersedia');
+  throw lastErr || new Error('Tidak ada model Gemini yang tersedia');
+}
+
+/** Pemanggil API kompatibel OpenAI (Groq, Pollinations). */
+export async function callOpenAICompatible({ url, model, apiKey, name, extra = {}, system, turns, fetchImpl = fetch, timeoutMs = 9000 }) {
+  const res = await withTimeout(timeoutMs, (signal) => fetchImpl(url, {
+    method: 'POST',
+    signal,
+    headers: { 'Content-Type': 'application/json', ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}) },
+    body: JSON.stringify({
+      model,
+      temperature: 0.4,
+      response_format: { type: 'json_object' },
+      messages: [{ role: 'system', content: system }, ...turns.map((t) => ({ role: t.role === 'model' ? 'assistant' : 'user', content: t.text }))],
+      ...extra,
+    }),
+  }));
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const msg = typeof data?.error === 'string' ? data.error : data?.error?.message;
+    const err = new Error(msg || `${name} ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  const text = data?.choices?.[0]?.message?.content ?? '';
+  if (!text) throw new Error(`${name}: jawaban kosong`);
+  return { parsed: parseModelJson(text), provider: name };
+}
+
+/** Groq (gratis dengan kunci dari console.groq.com). */
+export const callGroq = (args, apiKey, model = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile') =>
+  callOpenAICompatible({ ...args, url: 'https://api.groq.com/openai/v1/chat/completions', model, apiKey, name: `groq:${model}`, timeoutMs: 6000 });
+
+/** Pollinations.ai — gratis; tanpa kunci dibatasi ±1 jawaban/45 detik per IP (POLLINATIONS_TOKEN opsional). */
+export const callPollinations = (args, token = process.env.POLLINATIONS_TOKEN) =>
+  callOpenAICompatible({ ...args, url: POLLINATIONS_URL, model: 'openai', apiKey: token, name: 'pollinations', extra: { referrer: 'jembatan-fungsi' } });
+
+/** Urutan penyedia gratis: Gemini → Groq → Pollinations. */
+export async function callAI(args, env = process.env) {
+  const errors = [];
+  if (env.GEMINI_API_KEY) {
+    try { return await callGemini({ ...args, apiKey: env.GEMINI_API_KEY }); } catch (e) { errors.push(`gemini: ${e.message}`); }
+  }
+  if (env.GROQ_API_KEY) {
+    try { return await callGroq(args, env.GROQ_API_KEY); } catch (e) { errors.push(`groq: ${e.message}`); }
+  }
+  try { return await callPollinations(args, env.POLLINATIONS_TOKEN); } catch (e) { errors.push(`pollinations: ${e.message}`); }
+  const err = new Error(errors.join(' | '));
+  err.status = errors.some((x) => /429|quota|rate|limit/i.test(x)) ? 429 : 502;
+  throw err;
 }
 
 export default async (req) => {
   const origin = req.headers.get('origin') || '';
   const h = cors(origin);
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
-  if (req.method === 'GET') return json(200, { ok: true, configured: Boolean(process.env.GEMINI_API_KEY) }, h);
+  if (req.method === 'GET') return json(200, { ok: true, gemini: Boolean(process.env.GEMINI_API_KEY), groq: Boolean(process.env.GROQ_API_KEY), fallback: 'pollinations' }, h);
   if (req.method !== 'POST') return json(405, { error: 'Metode tidak didukung.' }, h);
-
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return json(503, { error: 'Tutor AI belum dikonfigurasi (GEMINI_API_KEY belum diisi di Netlify).' }, h);
 
   const ip = req.headers.get('x-nf-client-connection-ip') || 'anon';
   if (rateLimited(ip)) return json(429, { error: 'Terlalu banyak pesan. Tunggu sebentar, ya.' }, h);
@@ -93,19 +153,20 @@ export default async (req) => {
     return json(400, { error: e.message || 'Permintaan tidak valid.' }, h);
   }
 
-  const system = buildSystemPrompt(r);
-  const contents = [{ role: 'user', parts: [{ text: OPENING_CUE }] }];
-  for (const m of r.messages) contents.push({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] });
-  if (contents.at(-1).role === 'model') contents.push({ role: 'user', parts: [{ text: '(lanjutkan)' }] });
+  const qna = r.mode === 'tanya';
+  const system = qna ? buildQnaPrompt(r) : buildSystemPrompt(r);
+  const turns = qna ? [] : [{ role: 'user', text: OPENING_CUE }];
+  for (const m of r.messages) turns.push({ role: m.role === 'user' ? 'user' : 'model', text: m.text });
+  if (turns.at(-1).role === 'model') turns.push({ role: 'user', text: '(lanjutkan)' });
 
   try {
-    const { parsed, model } = await callGemini({ system, contents, apiKey });
-    return json(200, { reply: finalizeReply(parsed, r), model }, h);
+    const { parsed, provider } = await callAI({ system, turns, schema: qna ? QNA_SCHEMA : RESPONSE_SCHEMA });
+    return json(200, { reply: qna ? finalizeQna(parsed, r) : finalizeReply(parsed, r), provider }, h);
   } catch (e) {
+    const detail = String(e.message || '').replace(/key=[^&\s]+/gi, 'key=***').slice(0, 300);
+    console.error('tutor gagal:', detail);
     const status = e.status === 429 ? 429 : 502;
-    const detail = String(e.message || '').replace(/key=[^&\s]+/gi, 'key=***').slice(0, 200);
-    console.error('tutor gagal:', e.status, detail);
-    return json(status, { error: status === 429 ? 'Kuota AI gratis sedang penuh. Coba lagi sebentar.' : 'Tutor AI sedang tidak dapat dihubungi.', detail }, h);
+    return json(status, { error: status === 429 ? 'Layanan AI gratis sedang ramai. Coba lagi sebentar.' : 'Tutor AI sedang tidak dapat dihubungi.', detail }, h);
   }
 };
 
