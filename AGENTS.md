@@ -53,7 +53,7 @@ npm run validate     # validator konten Python
 - Komponen SVG wajib memiliki `aria-label`. Target sentuh ≥ 48 dp.
 - three.js: buang (`dispose()`) geometri, material, tekstur, dan renderer saat unmount. Jangan membuat loop `requestAnimationFrame` yang terus berjalan.
 - Konten (soal, glosarium) berada di `content/*.json`, **bukan** di-hardcode dalam komponen. Setiap butir soal wajib punya label `literacy.process` dan `literacy.context`.
-- Setelah mengubah `content/`, jalankan `tools/validate_content.py`. Validator menolak konteks soal yang sama dengan instrumen tes.
+- Setelah mengubah `content/`, jalankan `tools/validate_content.py`. Validator menolak konteks, rumus, notasi domain, dan himpunan range yang sama dengan instrumen tes. Bila instrumen berubah, perbarui daftar `TEST_*` di validator.
 
 ## 6. Privasi & etika riset
 

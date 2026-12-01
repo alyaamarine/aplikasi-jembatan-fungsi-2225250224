@@ -7,6 +7,7 @@ Memeriksa content/*.json sebelum dibangun menjadi APK:
   - kunci jawaban range dihitung ulang dari rumus/pasangan
   - soal range wajib memuat anggota kodomain yang BUKAN range (miskonsepsi IL01)
   - konteks soal tidak boleh sama dengan butir pre/post-test (instrumen/)
+  - rumus, notasi domain, dan himpunan range tes tidak boleh muncul di modul, soal, Lab, Kamus, atau Tutor
   - ringkasan sebaran soal dibandingkan dengan kisi-kisi di content.md §5
 
 Pakai:  .venv\\Scripts\\python tools\\validate_content.py
@@ -33,6 +34,21 @@ TEST_CONTEXTS = [
     "rental sepeda", "sewa sepeda", "kostum", "parkir", "penitipan tas", "loker",
     "pendingin", "freezer", "pulpen", "buku tulis",
 ]
+
+# Rumus ax + b, notasi domain, dan himpunan range di pre/post-test (kisi-kisi di instrumen/).
+TEST_FORMULAS = {
+    (5000, 10000), (8000, 0), (1000, 1000), (-3, 2), (3000, 0),   # pre-test 1–4
+    (4000, 12000), (7000, 0), (2000, 1000), (-4, 3), (4000, 0),   # post-test 1–4
+}
+TEST_DOMAIN_NOTATION = re.compile(r"0\s*(?:≤|<=)\s*x\s*(?:≤|<=)\s*5(?!\d)")
+TEST_RANGES = [
+    {15000, 20000, 25000, 30000}, {8000, 16000, 24000, 32000}, {2000, 3000, 4000, 5000, 6000},
+    {-13, -10, -7, -4, -1, 2}, {3000, 6000, 9000, 12000},
+    {16000, 20000, 24000, 28000, 32000}, {7000, 14000, 21000, 28000, 35000}, {3000, 5000, 7000, 9000},
+    {-17, -13, -9, -5, -1, 3}, {4000, 8000, 12000},
+]
+# Berkas yang isinya bisa dilihat siswa.
+STUDENT_FILES = ["content/**/*.json", "src/screens/*.jsx", "src/components/*.jsx", "src/three/*.js", "src/tutor/*.js"]
 
 BLUEPRINT = {"M1": 8, "M2": 8, "M3": 8, "M4": 8, "M5": 8, "M6": 8}
 
@@ -194,8 +210,37 @@ def semantic_errors(item: Item) -> list[str]:
     return errs
 
 
+_FORMULA = re.compile(r"(?<![\w.])(-?\s?\d+)\s*x(?!\w)(?:\s*([+-])\s*(\d+)(?![\dx]))?")
+_WORKED = re.compile(r"(?<![\w.])(-?\d+)\s*×\s*(?:\(\s*-?\d+\s*\)|\d+)\s*([+-])\s*(\d+)(?!\d|\s*×)")
+_SET = re.compile(r"[{\[]([-\d\s,;]+)[}\]]")
+
+
+def overlaps_with_tests(text: str) -> list[str]:
+    """Rumus/notasi/himpunan soal tes yang muncul di teks yang dapat dilihat siswa."""
+    s = re.sub(r"(?<=\d)\.(?=\d{3}(?!\d))", "", text.replace("−", "-"))
+    found: list[str] = []
+    for rx in (_FORMULA, _WORKED):
+        for m in rx.finditer(s):
+            pair = (int(m.group(1).replace(" ", "")), int((m.group(2) or "+") + (m.group(3) or "0")))
+            if pair in TEST_FORMULAS and not (rx is _WORKED and pair[1] == 0):
+                found.append(f"rumus tes {pair[0]}x + ({pair[1]}) pada {m.group(0).strip()!r}")
+    if TEST_DOMAIN_NOTATION.search(s):
+        found.append("notasi domain tes 0 ≤ x ≤ 5")
+    for m in _SET.finditer(s):
+        nums = {int(n) for n in re.findall(r"-?\d+", m.group(1))}
+        if nums in TEST_RANGES:
+            found.append(f"himpunan range tes {m.group(0)}")
+    return found
+
+
 def main() -> int:
     problems = 0
+    for pattern in STUDENT_FILES:
+        for path in sorted(ROOT.glob(pattern)):
+            for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                for msg in overlaps_with_tests(line):
+                    problems += 1
+                    print(f"✗ {path.relative_to(ROOT)}:{n}: {msg}")
     modules = {m["id"] for m in json.loads((CONTENT / "modules.json").read_text(encoding="utf-8"))}
     modules |= {p.stem for p in (CONTENT / "modules").glob("*.json")}  # termasuk D0 (cek kesiapan) & W0 (pemanasan)
 

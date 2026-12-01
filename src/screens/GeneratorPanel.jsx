@@ -56,7 +56,7 @@ export default function GeneratorPanel() {
       <div className="card">
         <h2>Dari Rumus ke Diagram</h2>
         <label className="field">Rumus f(x)
-          <input className="math" value={formula} onChange={(e) => setFormula(e.target.value)} placeholder="mis. −3x + 2" />
+          <input className="math" value={formula} onChange={(e) => setFormula(e.target.value)} placeholder="mis. −2x + 1" />
         </label>
         <label className="field">Domain (daerah asal)
           <input className="math" value={domainText} onChange={(e) => setDomainText(e.target.value)} placeholder="1, 2, 3  atau  {x | −2 ≤ x ≤ 2, x ∈ Z}" />

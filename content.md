@@ -70,7 +70,7 @@ Mengikuti alur di [prd.md §8](prd.md):
 
 - **Pengantar:** "Rumus f(x) itu seperti **mesin**: masukkan angka domain, keluarlah pasangannya."
 - **Contoh terbimbing 1:** f(x) = 2x + 1, domain {1, 2, 3}: substitusi satu per satu.
-- **Contoh terbimbing 2:** f(x) = −3x + 2, domain {−2, −1, 0, 1, 2}: penekanan pada tanda.
+- **Contoh terbimbing 2:** f(x) = −2x + 1, domain {−3, 0, 3}: penekanan pada tanda.
 - **Latihan (bertingkat):**
   1. a, b positif, domain positif kecil
   2. b negatif (f(x) = 3x − 4)
@@ -94,7 +94,7 @@ Mengikuti alur di [prd.md §8](prd.md):
 - **Contoh terbimbing:** soal ongkos kirim paket (Rp8.000 untuk 1 kg pertama + Rp3.000 per kg berikutnya) dibedah: tandai informasi penting → isi slot Domain/Aturan/Ditanya → hitung → tafsirkan.
 - **Latihan:** 4 soal cerita, masing-masing mewakili 1 proses literasi (reasoning, formulating, employing, interpreting).
 - **Fitur wajib:** mode Ringkas soal cerita (F7).
-- **Catatan:** konteks soal **tidak boleh sama** dengan butir pre/post-test di [instrumen/](instrumen/) (rental sepeda, sewa kostum, parkir sekolah, penitipan tas museum, mesin pendingin, freezer, pulpen, buku tulis).
+- **Catatan:** konteks soal **tidak boleh sama** dengan butir pre/post-test di [instrumen/](instrumen/) (rental sepeda, sewa kostum, parkir sekolah, penitipan tas museum, mesin pendingin, freezer, pulpen, buku tulis). **Rumus, notasi domain, dan himpunan range tes juga tidak boleh dipakai** (diperiksa `tools/validate_content.py`).
 
 ## 5. Kisi-kisi bank soal (blueprint)
 
@@ -122,11 +122,11 @@ Total **56 butir** latihan + 6 butir diagnostik + 6 butir pemanasan.
 
 ## 6. Pola hint (F10)
 
-| Level | Pola kalimat | Contoh (M4, f(x) = −3x + 2, x = −2) |
+| Level | Pola kalimat | Contoh (M4, f(x) = −2x + 1, x = −3) |
 |---|---|---|
-| 1 Pemantik | Pertanyaan yang mengarahkan perhatian | "Tanda apa yang dimiliki −3 dan −2? Negatif × negatif hasilnya…?" |
+| 1 Pemantik | Pertanyaan yang mengarahkan perhatian | "Tanda apa yang dimiliki −2 dan −3? Negatif × negatif hasilnya…?" |
 | 2 Contoh sejenis | Contoh dengan angka berbeda | "Contoh: −2 × (−4) = 8, lalu 8 + 1 = 9." |
-| 3 Langkah terbuka | Langkah soal ini tanpa hasil akhir | "−3 × (−2) = 6. Sekarang 6 + 2 = …" |
+| 3 Langkah terbuka | Langkah soal ini tanpa hasil akhir | "−2 × (−3) = 6. Sekarang 6 + 1 = …" |
 
 **Umpan balik berdasarkan jenis kesalahan (M4):**
 

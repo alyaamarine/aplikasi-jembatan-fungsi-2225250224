@@ -23,11 +23,11 @@
       ]
     },
     {
-      "title": "Contoh 2: f(x) = −3x + 2, domain {−2, 0, 2}",
+      "title": "Contoh 2: f(x) = −2x + 1, domain {−3, 0, 3}",
       "steps": [
-        { "text": "x = −2 → −3 × (−2) = **6** (negatif × negatif = positif), lalu 6 + 2 = **8**. Pasangannya (−2, 8).", "visual": { "type": "arrow", "domain": [-2, 0, 2], "codomain": [-4, -2, 2, 4, 8], "pairs": [[-2, 8]], "showRange": true } },
-        { "text": "x = 0 → −3 × 0 = 0, lalu 0 + 2 = **2**. Pasangannya (0, 2).", "visual": { "type": "arrow", "domain": [-2, 0, 2], "codomain": [-4, -2, 2, 4, 8], "pairs": [[-2, 8], [0, 2]], "showRange": true } },
-        { "text": "x = 2 → −3 × 2 = **−6** (negatif × positif = negatif), lalu −6 + 2 = **−4**. Range = {−4, 2, 8}. Angka −2 dan 4 tetap kuning.", "visual": { "type": "arrow", "domain": [-2, 0, 2], "codomain": [-4, -2, 2, 4, 8], "pairs": [[-2, 8], [0, 2], [2, -4]], "showRange": true } }
+        { "text": "x = −3 → −2 × (−3) = **6** (negatif × negatif = positif), lalu 6 + 1 = **7**. Pasangannya (−3, 7).", "visual": { "type": "arrow", "domain": [-3, 0, 3], "codomain": [-5, -1, 1, 5, 7], "pairs": [[-3, 7]], "showRange": true } },
+        { "text": "x = 0 → −2 × 0 = 0, lalu 0 + 1 = **1**. Pasangannya (0, 1).", "visual": { "type": "arrow", "domain": [-3, 0, 3], "codomain": [-5, -1, 1, 5, 7], "pairs": [[-3, 7], [0, 1]], "showRange": true } },
+        { "text": "x = 3 → −2 × 3 = **−6** (negatif × positif = negatif), lalu −6 + 1 = **−5**. Range = {−5, 1, 7}. Angka −1 dan 5 tetap kuning.", "visual": { "type": "arrow", "domain": [-3, 0, 3], "codomain": [-5, -1, 1, 5, 7], "pairs": [[-3, 7], [0, 1], [3, -5]], "showRange": true } }
       ]
     }
   ],
@@ -35,10 +35,10 @@
   "reflect": {
     "check": "Setelah menghitung, cek: apakah semua hasilmu ada di kodomain? Kalau tidak, mungkin ada salah hitung.",
     "explain": {
-      "prompt": "Temanmu menulis: −3 × (−2) + 2 = −6 + 2 = −4. Di mana salahnya?",
-      "options": ["Seharusnya ditambah dulu, baru dikali.", "−3 × (−2) seharusnya 6, bukan −6.", "Tidak ada yang salah."],
+      "prompt": "Temanmu menulis: −2 × (−3) + 1 = −6 + 1 = −5. Di mana salahnya?",
+      "options": ["Seharusnya ditambah dulu, baru dikali.", "−2 × (−3) seharusnya 6, bukan −6.", "Tidak ada yang salah."],
       "correct": 1,
-      "feedback": "Betul! Negatif × negatif = positif, jadi −3 × (−2) = 6, lalu 6 + 2 = 8."
+      "feedback": "Betul! Negatif × negatif = positif, jadi −2 × (−3) = 6, lalu 6 + 1 = 7."
     }
   },
   "variation": ["M4-STORY-007", "M4-STORY-008"],

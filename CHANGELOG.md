@@ -13,6 +13,19 @@ Aturan Android: naikkan `versionCode` (bilangan bulat) setiap rilis, dan samakan
 - Spesifikasi materi (content.md), rencana evaluasi (evaluation.md), kebijakan data (privacy.md), panduan guru
 - Instrumen tes literasi matematika pre-test & post-test paralel (`instrumen/`)
 
+## [0.5.1] - 2026-12-01 — Soal tes tidak bocor ke aplikasi (untuk uji coba 2 siswa)
+
+### Diperbaiki
+- M4 Contoh 2 dan pertanyaan refleksi: rumus −3x + 2 (sama dengan pre-test no. 3) diganti −2x + 1
+- M6-STORY-006: tiket bus Rp4.000 (rumus sama dengan post-test no. 4) diganti Rp3.500
+- Kamus: contoh {x | 0 ≤ x ≤ 5, x ∈ bilangan cacah} (sama dengan soal tes no. 3) diganti 0 ≤ x ≤ 3
+- Lab Rumus → Diagram: contoh isian −3x + 2 diganti −2x + 1
+- Tutor T3: museum Rp4.000 diganti kebun binatang Rp6.000 (post-test memakai museum dan 4.000x)
+- Panduan guru: langkah Mode Guru, ekspor data, ukuran APK, dan kebutuhan internet disesuaikan dengan aplikasi
+
+### Ditambahkan
+- Validator menolak rumus, notasi domain, dan himpunan range soal tes di modul, soal, Lab, Kamus, dan Tutor; tes regresi di `analisis/test_konten.py`
+
 ## [0.5.0] - 2026-11-28 — Tanya Kak Jembatan (chatbot tanya-jawab)
 
 ### Ditambahkan

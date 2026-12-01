@@ -3,7 +3,7 @@ import glossary from '../../content/notation/glossary.json';
 import { toCasual } from '../core/notation/index.js';
 import { logEvent } from '../telemetry/index.js';
 
-const EXAMPLES = ['{x | −2 ≤ x ≤ 3, x ∈ Z}', '{x | x < 5, x ∈ R}', '{x | 0 ≤ x ≤ 5, x ∈ bilangan cacah}', '{x | 1 < x < 5, x ∈ N}'];
+const EXAMPLES = ['{x | −2 ≤ x ≤ 3, x ∈ Z}', '{x | x < 5, x ∈ R}', '{x | 0 ≤ x ≤ 3, x ∈ bilangan cacah}', '{x | 1 < x < 5, x ∈ N}'];
 
 /** Kamus Notasi (F4): penerjemah + daftar simbol. */
 export default function KamusScreen() {

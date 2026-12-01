@@ -162,14 +162,14 @@ export const PROBLEMS = [
   {
     id: 'T3',
     indikator: 'employing',
-    judul: 'Tiket Rombongan Museum',
+    judul: 'Tiket Rombongan Kebun Binatang',
     soal:
-      'Biaya kunjungan rombongan ke museum dinyatakan dengan f(x) = 4.000x + 10.000, dengan x = banyak anggota rombongan ' +
+      'Biaya kunjungan rombongan ke kebun binatang dinyatakan dengan f(x) = 6.000x + 10.000, dengan x = banyak anggota rombongan ' +
       '(Rp10.000 adalah biaya pemandu).\n' +
       'a. Tentukan range fungsi jika domainnya {5, 10, 15, 20}.\n' +
-      'b. Sebuah rombongan membayar Rp110.000. Berapa banyak anggotanya?',
+      'b. Sebuah rombongan membayar Rp160.000. Berapa banyak anggotanya?',
     konsepInti: ['domain', 'range', 'persamaan linear'],
-    jawabanAkhir: ['30.000, 50.000, 70.000, 90.000', 'x = 25', '25 orang'],
+    jawabanAkhir: ['40.000, 70.000, 100.000, 130.000', 'x = 25', '25 orang'],
     langkah: [
       {
         fase: 1, fungsi: 'Mendefinisikan masalah', alat: 'Bahasa matematika',
@@ -178,7 +178,7 @@ export const PROBLEMS = [
         bantuan: [
           'Range = himpunan keluaran (hasil f(x)).',
           'Bagian a: x diketahui, f(x) dicari. Bagian b: f(x) diketahui, x dicari.',
-          'a mencari keluaran untuk setiap anggota domain; b mencari masukan x dari keluaran 110.000.',
+          'a mencari keluaran untuk setiap anggota domain; b mencari masukan x dari keluaran 160.000.',
         ],
         kunci: 'a: keluaran; b: masukan.',
       },
@@ -187,31 +187,31 @@ export const PROBLEMS = [
         tujuan: 'Siswa menghitung f(x) untuk setiap anggota domain dengan tabel.',
         pertanyaan: 'Buat tabel x dan f(x). Mulai dari x = 5 saja dulu: berapa f(5)?',
         bantuan: [
-          'f(5) = 4.000 × 5 + 10.000. Kalikan dulu.',
-          'f(5) = 20.000 + 10.000. Lanjutkan untuk 10, 15, 20 dengan cara yang sama.',
-          'f(5)=30.000, f(10)=50.000, f(15)=70.000, f(20)=90.000.',
+          'f(5) = 6.000 × 5 + 10.000. Kalikan dulu.',
+          'f(5) = 30.000 + 10.000. Lanjutkan untuk 10, 15, 20 dengan cara yang sama.',
+          'f(5)=40.000, f(10)=70.000, f(15)=100.000, f(20)=130.000.',
         ],
-        kunci: '30.000; 50.000; 70.000; 90.000.',
+        kunci: '40.000; 70.000; 100.000; 130.000.',
       },
       {
         fase: 2, fungsi: 'Mempertahankan konstansi', alat: 'Tabel (selisih)',
-        tujuan: 'Siswa melihat pola: tiap x naik 5, f(x) naik 20.000 (yang tetap: pertambahannya).',
+        tujuan: 'Siswa melihat pola: tiap x naik 5, f(x) naik 30.000 (yang tetap: pertambahannya).',
         pertanyaan: 'Lihat tabelmu. Apa yang berubah dan apa yang tetap sama setiap x naik 5? Lalu tuliskan range-nya.',
         bantuan: [
           'Hitung selisih dua hasil yang berurutan.',
-          'Setiap x naik 5, f(x) selalu naik 20.000. Range = himpunan semua hasil.',
-          'Range = {30.000, 50.000, 70.000, 90.000}.',
+          'Setiap x naik 5, f(x) selalu naik 30.000. Range = himpunan semua hasil.',
+          'Range = {40.000, 70.000, 100.000, 130.000}.',
         ],
-        kunci: 'Range {30.000, 50.000, 70.000, 90.000}.',
+        kunci: 'Range {40.000, 70.000, 100.000, 130.000}.',
       },
       {
         fase: 2, fungsi: 'Menganalisis–mengintegrasi', alat: 'Persamaan',
-        tujuan: 'Siswa menyelesaikan 4.000x + 10.000 = 110.000 dengan operasi kebalikan.',
+        tujuan: 'Siswa menyelesaikan 6.000x + 10.000 = 160.000 dengan operasi kebalikan.',
         pertanyaan: 'Untuk bagian b, tuliskan persamaannya. Apa langkah pertama untuk "membuka" persamaan itu?',
         bantuan: [
-          'Persamaan: 4.000x + 10.000 = 110.000.',
-          'Kurangi kedua ruas dengan 10.000 dulu, baru bagi dengan 4.000.',
-          '4.000x = 100.000, jadi x = 25.',
+          'Persamaan: 6.000x + 10.000 = 160.000.',
+          'Kurangi kedua ruas dengan 10.000 dulu, baru bagi dengan 6.000.',
+          '6.000x = 150.000, jadi x = 25.',
         ],
         kunci: 'x = 25.',
       },
@@ -221,10 +221,10 @@ export const PROBLEMS = [
         pertanyaan: 'Bagaimana kamu bisa membuktikan bahwa jawabanmu untuk b benar? Tulis kesimpulan lengkap dengan satuannya.',
         bantuan: [
           'Masukkan kembali jawabanmu ke rumus f(x).',
-          'Hitung f(jawabanmu). Apakah hasilnya 110.000?',
-          'f(25) = 100.000 + 10.000 = 110.000 ✓. Jadi rombongan itu terdiri atas 25 orang.',
+          'Hitung f(jawabanmu). Apakah hasilnya 160.000?',
+          'f(25) = 150.000 + 10.000 = 160.000 ✓. Jadi rombongan itu terdiri atas 25 orang.',
         ],
-        kunci: '25 orang, terbukti f(25)=110.000.',
+        kunci: '25 orang, terbukti f(25)=160.000.',
       },
     ],
   },

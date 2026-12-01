@@ -73,14 +73,14 @@
   {
     "id": "M6-STORY-006", "module": "M6", "representation": "story",
     "literacy": { "process": "employ", "context": "societal" }, "difficulty": 2,
-    "prompt": "Tiket bus kota Rp4.000 per orang. Rombongan terdiri atas 1 sampai 4 orang. Kodomain: {4.000, 6.000, 8.000, 12.000, 16.000, 20.000}. Tentukan range biaya tiket rombongan.",
-    "promptShort": "f(x) = 4.000x, x ∈ {1, 2, 3, 4}. Kodomain {4.000, 6.000, 8.000, 12.000, 16.000, 20.000}. Range?",
-    "given": { "domain": [1, 2, 3, 4], "codomain": [4000, 6000, 8000, 12000, 16000, 20000], "formula": "4000x" },
-    "ask": "range", "answer": [4000, 8000, 12000, 16000],
+    "prompt": "Tiket bus kota Rp3.500 per orang. Rombongan terdiri atas 1 sampai 4 orang. Kodomain: {3.500, 5.000, 7.000, 10.500, 14.000, 17.500}. Tentukan range biaya tiket rombongan.",
+    "promptShort": "f(x) = 3.500x, x ∈ {1, 2, 3, 4}. Kodomain {3.500, 5.000, 7.000, 10.500, 14.000, 17.500}. Range?",
+    "given": { "domain": [1, 2, 3, 4], "codomain": [3500, 5000, 7000, 10500, 14000, 17500], "formula": "3500x" },
+    "ask": "range", "answer": [3500, 7000, 10500, 14000],
     "hints": [
-      "Kalikan Rp4.000 dengan banyak orang.",
-      "Contoh: 5 orang → 5 × 4.000 = 20.000 (tapi rombongan paling banyak 4 orang).",
-      "Biayanya 4.000, 8.000, 12.000, dan 16.000."
+      "Kalikan Rp3.500 dengan banyak orang.",
+      "Contoh: 5 orang → 5 × 3.500 = 17.500 (tapi rombongan paling banyak 4 orang).",
+      "Biayanya 3.500, 7.000, 10.500, dan 14.000."
     ],
     "misconceptionTargets": ["codomain_as_range"]
   },

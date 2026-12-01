@@ -29,7 +29,7 @@ Cara memasang: buka berkas APK di HP → izinkan *"Instal dari sumber ini"* bila
 | Mata kuliah | Algoritma dan Pemrograman |
 | Bahasa | JavaScript (aplikasi) & Python (alat peneliti) |
 
-> Status: **tahap Develop (ADDIE), versi 0.5.0 — konten lengkap**. Keenam modul M1–M6 (48 butir), Cek Kesiapan + Pemanasan Bilangan Negatif, Tutor AI berbasis RMT (tanya-jawab bebas + 4 soal literasi), Lab dengan 4 scene 3D, Kamus Notasi, Mode Guru, dan ekspor CSV sudah berjalan. Konten **belum divalidasi ahli** dan **belum diuji di HP siswa**.
+> Status: **tahap Develop (ADDIE), versi 0.5.1 — konten lengkap**. Keenam modul M1–M6 (48 butir), Cek Kesiapan + Pemanasan Bilangan Negatif, Tutor AI berbasis RMT (tanya-jawab bebas + 4 soal literasi), Lab dengan 4 scene 3D, Kamus Notasi, Mode Guru, dan ekspor CSV sudah berjalan. Konten **belum divalidasi ahli** dan **belum diuji di HP siswa**.
 
 ## Kenapa aplikasi ini?
 
@@ -95,7 +95,7 @@ Prasyarat (sudah terpasang di laptop pengembang): Node.js, Python 3, Android Stu
 ```bash
 npm install
 npm run dev            # buka http://localhost:5173  (mode HP: F12 → ikon ponsel)
-npm run test           # 26 tes mesin matematika
+npm run test           # tes mesin matematika, Tutor AI, dan konten
 
 # APK (satu perintah; aset disalin ke luar OneDrive agar build tidak gagal)
 npm run apk
